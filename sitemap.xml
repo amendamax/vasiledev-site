@@ -87,4 +87,15 @@
       <image:caption>5-Qubit Ising QAOA (p=2) Benchmark on Qiskit AerSimulator by Vasile Bratu (VasileDev Group)</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://vasiledev.com/gdpr-pdf-extraction/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vasiledev.com/gdpr-pdf-extraction/assets/upwork_cover_1_1200x900.png</image:loc>
+      <image:title>100% Private GDPR PDF &amp; Invoice Extraction to CSV, Excel &amp; SQLite</image:title>
+      <image:caption>Zero-Cloud Offline GPU OCR and Math-Verified Document Extraction by VasileDev Group</image:caption>
+    </image:image>
+  </url>
 </urlset>

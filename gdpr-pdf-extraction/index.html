@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2R1MB69T64"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2R1MB69T64');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <title>Private GDPR PDF &amp; Invoice Extraction to CSV/SQL | VasileDev</title>
+  <meta name="description" content="100% offline GPU extraction of native &amp; scanned PDFs, B2B invoices, and DDT/CMR into math-verified CSV, Excel, and SQLite. Zero OpenAI or external APIs.">
+  <meta name="author" content="Vasile Bratu — VasileDev Group">
+  <link rel="canonical" href="https://vasiledev.com/gdpr-pdf-extraction/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vasiledev.com/gdpr-pdf-extraction/">
+  <meta property="og:title" content="100% Private GDPR PDF &amp; Invoice Extraction to CSV, Excel &amp; SQL">
+  <meta property="og:description" content="Zero-cloud offline GPU OCR + deterministic math audit (Net + VAT = Total). 5/5 VERIFIED_OK benchmark, 0 external API calls, full cryptographic wipe post-delivery.">
+  <meta property="og:image" content="https://vasiledev.com/gdpr-pdf-extraction/assets/upwork_cover_1_1200x900.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="100% Private GDPR PDF &amp; Invoice Extraction | VasileDev">
+  <meta name="twitter:description" content="Native &amp; 300 DPI scanned PDFs converted offline into math-verified CSV, Excel (Clean_Data + Audit_QA), and SQLite/SQL.">
+  <meta name="twitter:image" content="https://vasiledev.com/gdpr-pdf-extraction/assets/upwork_cover_1_1200x900.png">
+
+  <!-- JSON-LD: Service + Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://vasiledev.com/#organization",
+        "name": "VasileDev Group",
+        "legalName": "BRATU VASILE — Ditta Individuale",
+        "url": "https://vasiledev.com/",
+        "vatID": "IT04226190041",
+        "taxID": "IT04226190041",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Valcasotto 14",
+          "addressLocality": "Garessio",
+          "addressRegion": "CN",
+          "postalCode": "12075",
+          "addressCountry": "IT"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "amendamax@vasiledev.com",
+          "telephone": "+39-320-948-1876",
+          "contactType": "B2B sales and technical support"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://vasiledev.com/gdpr-pdf-extraction/#service",
+        "name": "Private GDPR PDF & Invoice Extraction to CSV, Excel & SQLite",
+        "url": "https://vasiledev.com/gdpr-pdf-extraction/",
+        "provider": { "@id": "https://vasiledev.com/#organization" },
+        "serviceType": "Offline GPU OCR & Structured Document Data Extraction",
+        "areaServed": ["EU", "GB", "CH", "US"],
+        "description": "100% offline GDPR-compliant extraction of native and 300 DPI scanned PDFs, B2B invoices, DDT/CMR logistics notes, and multi-line tables into math-verified CSV, Excel (.xlsx), and SQLite/SQL with zero third-party AI APIs.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter Batch (up to 100 pages)",
+            "price": "95",
+            "priceCurrency": "EUR"
+          },
+          {
+            "@type": "Offer",
+            "name": "Business Batch (up to 1,000 pages)",
+            "price": "290",
+            "priceCurrency": "EUR"
+          },
+          {
+            "@type": "Offer",
+            "name": "Enterprise (up to 5,000 pages or Docker/Python Pipeline Delivery)",
+            "price": "690",
+            "priceCurrency": "EUR"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-card: #111c30;
+      --bg-card-alt: #0f172a;
+      --border: #243552;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(36, 53, 82, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 53, 82, 0.22) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem;
+    }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .back-link { font-size: 0.88rem; color: var(--muted); text-decoration: none; font-weight: 500; }
+    .back-link:hover { color: var(--cyan); }
+    .lang-switch {
+      display: inline-flex; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: var(--emerald); color: #04130d; }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--emerald-dim); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 6px 14px; border-radius: 999px; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.12; font-weight: 800;
+      max-width: 920px; margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 820px; margin-bottom: 30px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669); color: #04130d;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text); border-color: var(--cyan);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.12);
+    }
+    .btn-outline {
+      background: rgba(17, 28, 48, 0.7); color: var(--text); border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      background: var(--bg-card); border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px; padding: 22px 18px;
+    }
+    .kpi-item { text-align: center; padding: 4px 8px; border-right: 1px solid var(--border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-val { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--emerald); }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-tag { color: var(--cyan); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .sec-desc { color: var(--muted); max-width: 780px; margin-bottom: 28px; }
+
+    /* Before -> After & 4 Steps */
+    .visual-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 26px; overflow: hidden;
+    }
+    .visual-card img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .step-num {
+      display: inline-block; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.8rem;
+      background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--emerald);
+      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.14);
+      position: relative;
+    }
+    .featured-badge {
+      position: absolute; top: -12px; right: 20px;
+      background: var(--emerald); color: #04130d; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; text-transform: uppercase;
+    }
+    .price-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+    .price-scope { font-size: 0.88rem; color: var(--cyan); font-weight: 600; margin-bottom: 16px; }
+    .price-amount { font-family: 'Outfit', sans-serif; font-size: 2.3rem; font-weight: 800; margin-bottom: 4px; }
+    .price-turnaround { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .price-list { list-style: none; margin-bottom: 24px; }
+    .price-list li {
+      font-size: 0.9rem; color: #cbd5e1; padding: 6px 0; border-bottom: 1px solid rgba(36, 53, 82, 0.55);
+    }
+    .price-list li:last-child { border-bottom: none; }
+    .fiscal-note {
+      margin-top: 22px; background: var(--bg-card-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald); border-radius: 10px; padding: 14px 18px;
+      font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* Contact & Escrow */
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .contact-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px;
+    }
+    .contact-box h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .contact-box p { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+    .btn-stack { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; margin-top: 32px;
+      font-size: 0.84rem; color: var(--muted); text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-item { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+      .pricing-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid, .steps-grid { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; height: auto; padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>VasileDev Group</span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="/" data-i18n="nav_back">← Main Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-it" type="button" onclick="setLang('it')">IT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill" data-i18n="hero_pill">ZERO-CLOUD · 100% OFFLINE GPU · EU GDPR COMPLIANT</div>
+      <h1 data-i18n-html="hero_title">100% Private <span>GDPR PDF &amp; Invoice Extraction</span> to CSV, Excel &amp; SQL</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Convert native PDFs, rotated 300 DPI scans, B2B invoices, logistics DDT/CMR notes, and multi-line tables into clean, math-verified CSV, Excel (.xlsx with Clean_Data + Audit_QA tabs), and SQLite/SQL — processed exclusively on isolated GPU hardware with zero OpenAI, Anthropic, or third-party cloud APIs.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./assets/GDPR_PDF_Extraction_Sample_CaseStudy.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf">
+          Download 3-Page Sample Case Study (PDF)
+        </a>
+        <a class="btn btn-secondary" href="mailto:amendamax@vasiledev.com?subject=GDPR%20PDF%20Extraction%20-%20Free%20Sample%20Test" data-i18n="cta_test">
+          Request Free 3-Page Test (0 €)
+        </a>
+      </div>
+
+      <!-- KPI STRIP (Real figures from audit_report.json) -->
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <div class="kpi-val">100% (5/5 OK)</div>
+          <div class="kpi-lbl" data-i18n="kpi_1">Math-Verified Benchmark</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val cyan">0 API Calls</div>
+          <div class="kpi-lbl" data-i18n="kpi_2">Zero External Cloud / OpenAI</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">300 DPI · 6.5–8.3s</div>
+          <div class="kpi-lbl" data-i18n="kpi_3">Offline OCR + GPU Structuring / Page</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val cyan">shred -uzn 3</div>
+          <div class="kpi-lbl" data-i18n="kpi_4">Cryptographic Wipe Post-Delivery</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE -> AFTER & ARCHITECTURE -->
+    <section id="proof">
+      <div class="sec-tag" data-i18n="proof_tag">Verified Output &amp; Architecture</div>
+      <h2 class="sec-title" data-i18n="proof_title">Before → After: Noisy 300 DPI Scan to Math-Verified Excel &amp; SQL</h2>
+      <p class="sec-desc" data-i18n="proof_desc">
+        Every extracted record passes deterministic post-processing: ISO date normalization (YYYY-MM-DD), EU VAT/P.IVA regex validation, and mathematical reconciliation (Subtotal + VAT = Total within ±0.02). Any discrepancy is flagged automatically in the Audit_QA tab.
+      </p>
+
+      <div class="visual-card">
+        <img src="./assets/upwork_slide_2_audit_1200x900.png" width="1200" height="900" loading="lazy" alt="Before and After real benchmark: noisy 300 DPI scanned invoice converted to math-verified Excel Clean_Data and Audit_QA">
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h3 data-i18n="s1_t">Ingest 300 DPI</h3>
+          <p data-i18n="s1_d">Auto-detects native PDF text vs. scanned/image PDFs and renders scans cleanly at 300 DPI via PyMuPDF.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h3 data-i18n="s2_t">Offline GPU OCR + Schema</h3>
+          <p data-i18n="s2_d">RapidOCR layout reconstruction paired with an isolated local/vLLM GPU model constrained by strict Pydantic JSON Schemas.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h3 data-i18n="s3_t">Deterministic Math Audit</h3>
+          <p data-i18n="s3_d">Verifies Subtotal + VAT = Total, line-item sums, ISO dates, and EU VAT/P.IVA format — marking VERIFIED_OK vs. NEEDS_REVIEW.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 04</span>
+          <h3 data-i18n="s4_t">Export + Shred Wipe</h3>
+          <p data-i18n="s4_d">Delivers CSV, styled XLSX (Clean_Data + Audit_QA), SQLite + SQL DDL, followed by permanent cryptographic wipe of source files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="sec-tag" data-i18n="price_tag">Direct B2B Packages · 0% Platform Fees</div>
+      <h2 class="sec-title" data-i18n="price_title">Transparent Fixed-Price Extraction Batches</h2>
+      <p class="sec-desc" data-i18n="price_desc">
+        Direct EU B2B invoicing with zero marketplace commissions. Send 3 sample pages first for a free zero-obligation accuracy test before committing.
+      </p>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="price-card">
+          <div>
+            <div class="price-name">Starter Batch</div>
+            <div class="price-scope" data-i18n="p1_scope">Up to 100 pages</div>
+            <div class="price-amount">95 €</div>
+            <div class="price-turnaround" data-i18n="p1_time">Delivery: 2 business days</div>
+            <ul class="price-list">
+              <li data-i18n="p1_l1">• Native &amp; 300 DPI scanned PDFs</li>
+              <li data-i18n="p1_l2">• Clean CSV + Excel (.xlsx)</li>
+              <li data-i18n="p1_l3">• Clean_Data + Audit_QA tabs</li>
+              <li data-i18n="p1_l4">• Math &amp; VAT/date validation</li>
+              <li data-i18n="p1_l5">• 100% offline GDPR processing</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" href="mailto:amendamax@vasiledev.com?subject=Starter%20Batch%20(95%20EUR)%20-%20GDPR%20PDF%20Extraction" data-i18n="p_cta">Start This Package</a>
+        </div>
+
+        <!-- Business -->
+        <div class="price-card featured">
+          <span class="featured-badge" data-i18n="p_popular">Most Popular</span>
+          <div>
+            <div class="price-name">Business Batch</div>
+            <div class="price-scope" data-i18n="p2_scope">Up to 1,000 pages</div>
+            <div class="price-amount">290 €</div>
+            <div class="price-turnaround" data-i18n="p2_time">Delivery: 3 business days</div>
+            <ul class="price-list">
+              <li data-i18n="p2_l1">• CSV + XLSX + SQLite &amp; SQL DDL</li>
+              <li data-i18n="p2_l2">• Custom Pydantic JSON schemas</li>
+              <li data-i18n="p2_l3">• Invoices, DDT/CMR, or custom tables</li>
+              <li data-i18n="p2_l4">• JSON Audit Report + QA metrics</li>
+              <li data-i18n="p2_l5">• Signed cryptographic wipe confirmation</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="mailto:amendamax@vasiledev.com?subject=Business%20Batch%20(290%20EUR)%20-%20GDPR%20PDF%20Extraction" data-i18n="p_cta">Start This Package</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="price-card">
+          <div>
+            <div class="price-name">Enterprise / Pipeline</div>
+            <div class="price-scope" data-i18n="p3_scope">Up to 5,000 pages OR Docker/Python Handover</div>
+            <div class="price-amount">690 €</div>
+            <div class="price-turnaround" data-i18n="p3_time">Delivery: 5 business days</div>
+            <ul class="price-list">
+              <li data-i18n="p3_l1">• Isolated GPU batch (≤ 5,000 pages)</li>
+              <li data-i18n="p3_l2">• OR full Python + Docker source handover</li>
+              <li data-i18n="p3_l3">• Ready for internal Ollama / vLLM GPU</li>
+              <li data-i18n="p3_l4">• Postgres / MySQL / ERP schema export</li>
+              <li data-i18n="p3_l5">• Cloud GPU Runbook + GDPR wipe scripts</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" href="mailto:amendamax@vasiledev.com?subject=Enterprise%20Pipeline%20(690%20EUR)%20-%20GDPR%20PDF%20Extraction" data-i18n="p_cta">Start This Package</a>
+        </div>
+      </div>
+
+      <div class="fiscal-note" data-i18n-html="fiscal_note">
+        <strong>Direct B2B Invoicing (Fattura Elettronica SDI / EU Reverse Charge):</strong> Vasile Bratu (VasileDev Group), P.IVA <code>IT04226190041</code>, Via Valcasotto 14, 12075 Garessio (CN), Italia — <em>Regime Forfettario (Art. 1, c. 54–89, L. 190/2014)</em>.
+      </div>
+    </section>
+
+    <!-- CONTACT & ESCROW -->
+    <section id="contact">
+      <div class="contact-grid">
+        <div class="contact-box">
+          <div class="sec-tag" data-i18n="c1_tag">Direct B2B · 0% Commission</div>
+          <h3 data-i18n="c1_t">Start With a Free 3-Page Test</h3>
+          <p data-i18n="c1_d">Send 3 redacted or sample PDFs via email or WhatsApp Business. You will receive the extracted Excel (Clean_Data + Audit_QA) and JSON audit report before ordering.</p>
+          <div class="btn-stack">
+            <a class="btn btn-primary" href="mailto:amendamax@vasiledev.com?subject=GDPR%20PDF%20Extraction%20-%20Free%20Sample%20Test">Email: amendamax@vasiledev.com</a>
+            <a class="btn btn-secondary" href="https://wa.me/393209481876?text=Hello%20Vasile%2C%20I%20would%20like%20to%20test%20the%20private%20GDPR%20PDF%20extraction%20pipeline." target="_blank" rel="noopener">WhatsApp Business</a>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="sec-tag" data-i18n="c2_tag">Prefer Platform Escrow?</div>
+          <h3 data-i18n="c2_t">Order via Fiverr or Upwork</h3>
+          <p data-i18n="c2_d">If your procurement team prefers milestone escrow protection, you can book the exact same offline GDPR pipeline directly on Fiverr or Upwork.</p>
+          <div class="btn-stack">
+            <a class="btn btn-outline" href="https://www.fiverr.com/s/0DKDp7a" target="_blank" rel="noopener" data-i18n="btn_fiverr">Order on Fiverr</a>
+            <a class="btn btn-outline" href="https://www.upwork.com/freelancers/amendamax" target="_blank" rel="noopener" data-i18n="btn_upwork">Order via Upwork</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 VasileDev Group — Vasile Bratu · P.IVA IT04226190041 · Garessio (CN), Italy · <a href="/" style="color:#38bdf8;text-decoration:none;">vasiledev.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_back: "← Main Portfolio",
+        hero_pill: "ZERO-CLOUD · 100% OFFLINE GPU · EU GDPR COMPLIANT",
+        hero_title: "100% Private <span>GDPR PDF &amp; Invoice Extraction</span> to CSV, Excel &amp; SQL",
+        hero_sub: "Convert native PDFs, rotated 300 DPI scans, B2B invoices, logistics DDT/CMR notes, and multi-line tables into clean, math-verified CSV, Excel (.xlsx with Clean_Data + Audit_QA tabs), and SQLite/SQL — processed exclusively on isolated GPU hardware with zero OpenAI, Anthropic, or third-party cloud APIs.",
+        cta_pdf: "Download 3-Page Sample Case Study (PDF)",
+        cta_test: "Request Free 3-Page Test (0 €)",
+        kpi_1: "Math-Verified Benchmark",
+        kpi_2: "Zero External Cloud / OpenAI",
+        kpi_3: "Offline OCR + GPU Structuring / Page",
+        kpi_4: "Cryptographic Wipe Post-Delivery",
+        proof_tag: "Verified Output & Architecture",
+        proof_title: "Before → After: Noisy 300 DPI Scan to Math-Verified Excel & SQL",
+        proof_desc: "Every extracted record passes deterministic post-processing: ISO date normalization (YYYY-MM-DD), EU VAT/P.IVA regex validation, and mathematical reconciliation (Subtotal + VAT = Total within ±0.02). Any discrepancy is flagged automatically in the Audit_QA tab.",
+        s1_t: "Ingest 300 DPI",
+        s1_d: "Auto-detects native PDF text vs. scanned/image PDFs and renders scans cleanly at 300 DPI via PyMuPDF.",
+        s2_t: "Offline GPU OCR + Schema",
+        s2_d: "RapidOCR layout reconstruction paired with an isolated local/vLLM GPU model constrained by strict Pydantic JSON Schemas.",
+        s3_t: "Deterministic Math Audit",
+        s3_d: "Verifies Subtotal + VAT = Total, line-item sums, ISO dates, and EU VAT/P.IVA format — marking VERIFIED_OK vs. NEEDS_REVIEW.",
+        s4_t: "Export + Shred Wipe",
+        s4_d: "Delivers CSV, styled XLSX (Clean_Data + Audit_QA), SQLite + SQL DDL, followed by permanent cryptographic wipe of source files.",
+        price_tag: "Direct B2B Packages · 0% Platform Fees",
+        price_title: "Transparent Fixed-Price Extraction Batches",
+        price_desc: "Direct EU B2B invoicing with zero marketplace commissions. Send 3 sample pages first for a free zero-obligation accuracy test before committing.",
+        p1_scope: "Up to 100 pages",
+        p1_time: "Delivery: 2 business days",
+        p1_l1: "• Native & 300 DPI scanned PDFs",
+        p1_l2: "• Clean CSV + Excel (.xlsx)",
+        p1_l3: "• Clean_Data + Audit_QA tabs",
+        p1_l4: "• Math & VAT/date validation",
+        p1_l5: "• 100% offline GDPR processing",
+        p_popular: "Most Popular",
+        p2_scope: "Up to 1,000 pages",
+        p2_time: "Delivery: 3 business days",
+        p2_l1: "• CSV + XLSX + SQLite & SQL DDL",
+        p2_l2: "• Custom Pydantic JSON schemas",
+        p2_l3: "• Invoices, DDT/CMR, or custom tables",
+        p2_l4: "• JSON Audit Report + QA metrics",
+        p2_l5: "• Signed cryptographic wipe confirmation",
+        p3_scope: "Up to 5,000 pages OR Docker/Python Handover",
+        p3_time: "Delivery: 5 business days",
+        p3_l1: "• Isolated GPU batch (≤ 5,000 pages)",
+        p3_l2: "• OR full Python + Docker source handover",
+        p3_l3: "• Ready for internal Ollama / vLLM GPU",
+        p3_l4: "• Postgres / MySQL / ERP schema export",
+        p3_l5: "• Cloud GPU Runbook + GDPR wipe scripts",
+        p_cta: "Start This Package",
+        fiscal_note: "<strong>Direct B2B Invoicing (Fattura Elettronica SDI / EU Reverse Charge):</strong> Vasile Bratu (VasileDev Group), P.IVA <code>IT04226190041</code>, Via Valcasotto 14, 12075 Garessio (CN), Italia — <em>Regime Forfettario (Art. 1, c. 54–89, L. 190/2014)</em>.",
+        c1_tag: "Direct B2B · 0% Commission",
+        c1_t: "Start With a Free 3-Page Test",
+        c1_d: "Send 3 redacted or sample PDFs via email or WhatsApp Business. You will receive the extracted Excel (Clean_Data + Audit_QA) and JSON audit report before ordering.",
+        c2_tag: "Prefer Platform Escrow?",
+        c2_t: "Order via Fiverr or Upwork",
+        c2_d: "If your procurement team prefers milestone escrow protection, you can book the exact same offline GDPR pipeline directly on Fiverr or Upwork.",
+        btn_fiverr: "Order on Fiverr",
+        btn_upwork: "Order via Upwork"
+      },
+      it: {
+        nav_back: "← Portfolio Principale",
+        hero_pill: "ZERO-CLOUD · GPU 100% OFFLINE · CONFORME GDPR UE",
+        hero_title: "Estrazione <span>PDF &amp; Fatture 100% Privata GDPR</span> in CSV, Excel e SQL",
+        hero_sub: "Convertiamo PDF nativi, scansioni 300 DPI, fatture B2B, DDT/CMR logistici e tabelle multi-riga in CSV, Excel (.xlsx con fogli Clean_Data + Audit_QA) e SQLite/SQL verificati matematicamente — elaborati esclusivamente su GPU isolata senza OpenAI, Anthropic o API cloud esterne.",
+        cta_pdf: "Scarica Case Study Campione (PDF 3 Pagine)",
+        cta_test: "Richiedi Test Gratuito 3 Pagine (0 €)",
+        kpi_1: "Benchmark Verificato Matematicamente",
+        kpi_2: "Zero Cloud Esterni / Zero OpenAI",
+        kpi_3: "OCR Offline + GPU Locale / Pagina",
+        kpi_4: "Cancellazione Crittografica Post-Consegna",
+        proof_tag: "Output Reale & Architettura",
+        proof_title: "Prima → Dopo: Scansione 300 DPI Rumorosa in Excel & SQL Verificati",
+        proof_desc: "Ogni record estratto supera controlli deterministici: normalizzazione date ISO (YYYY-MM-DD), validazione P.IVA/VAT UE e quadratura matematica (Imponibile + IVA = Totale entro ±0,02). Ogni anomalia viene segnalata automaticamente nel foglio Audit_QA.",
+        s1_t: "Acquisizione 300 DPI",
+        s1_d: "Rileva automaticamente PDF nativi vs. scansioni e renderizza le pagine immagine a 300 DPI con PyMuPDF.",
+        s2_t: "OCR Offline GPU + Schema",
+        s2_d: "Ricostruzione layout RapidOCR abbinata a LLM su GPU isolata (Ollama/vLLM) vincolato a schemi Pydantic JSON rigorosi.",
+        s3_t: "Audit Matematico Deterministico",
+        s3_d: "Verifica Imponibile + IVA = Totale, somme di riga, date ISO e formato P.IVA — etichettando VERIFIED_OK o NEEDS_REVIEW.",
+        s4_t: "Export + Distruzione Dati",
+        s4_d: "Consegna CSV, XLSX formattato (Clean_Data + Audit_QA), SQLite + DDL SQL e cancellazione sicura shred dei file originali.",
+        price_tag: "Pacchetti B2B Diretti · 0% Commissioni Piattaforma",
+        price_title: "Lotti di Estrazione a Prezzo Fisso Trasparente",
+        price_desc: "Fatturazione B2B diretta senza commissioni di intermediazione. Invia prima 3 pagine di esempio per un test gratuito senza impegno.",
+        p1_scope: "Fino a 100 pagine",
+        p1_time: "Consegna: 2 giorni lavorativi",
+        p1_l1: "• PDF nativi e scansioni 300 DPI",
+        p1_l2: "• CSV pulito + Excel (.xlsx)",
+        p1_l3: "• Fogli Clean_Data + Audit_QA",
+        p1_l4: "• Controllo matematico, date e P.IVA",
+        p1_l5: "• Elaborazione 100% offline GDPR",
+        p_popular: "Più Richiesto",
+        p2_scope: "Fino a 1.000 pagine",
+        p2_time: "Consegna: 3 giorni lavorativi",
+        p2_l1: "• CSV + XLSX + SQLite e DDL SQL",
+        p2_l2: "• Schemi Pydantic JSON personalizzati",
+        p2_l3: "• Fatture, DDT/CMR o tabelle su misura",
+        p2_l4: "• Report JSON Audit + metriche QA",
+        p2_l5: "• Conferma cancellazione sicura dati",
+        p3_scope: "Fino a 5.000 pagine O Consegna Pipeline Docker/Python",
+        p3_time: "Consegna: 5 giorni lavorativi",
+        p3_l1: "• Lotto su GPU isolata (≤ 5.000 pagine)",
+        p3_l2: "• OPPURE consegna codice Python + Docker",
+        p3_l3: "• Pronto per Ollama / vLLM interno",
+        p3_l4: "• Schema pronto per Postgres / MySQL / ERP",
+        p3_l5: "• Runbook Cloud GPU + script shred GDPR",
+        p_cta: "Richiedi Questo Pacchetto",
+        fiscal_note: "<strong>Fatturazione B2B Diretta (Fattura Elettronica SDI / Reverse Charge UE):</strong> Vasile Bratu (VasileDev Group), P.IVA <code>IT04226190041</code>, Via Valcasotto 14, 12075 Garessio (CN), Italia — <em>Regime Forfettario (Art. 1, c. 54–89, L. 190/2014)</em>.",
+        c1_tag: "Contatto Diretto B2B · 0% Commissioni",
+        c1_t: "Inizia con un Test Gratuito su 3 Pagine",
+        c1_d: "Invia 3 PDF campione (anche anonimizzati) via email o WhatsApp Business. Riceverai l'Excel estratto (Clean_Data + Audit_QA) e il report JSON prima di ordinare.",
+        c2_tag: "Preferisci Escrow / Piattaforma?",
+        c2_t: "Ordina su Fiverr o Upwork",
+        c2_d: "Se preferisci la tutela escrow tramite piattaforma freelance, puoi ordinare esattamente la stessa pipeline GDPR offline su Fiverr o Upwork.",
+        btn_fiverr: "Ordina su Fiverr",
+        btn_upwork: "Ordina su Upwork"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+    }
+  </script>
+</body>
+</html>
