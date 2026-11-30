@@ -294,9 +294,10 @@
         <span>VasileDev Group</span>
       </a>
       <div class="nav-actions">
-        <a class="back-link" href="/" data-i18n="nav_back">← Main Portfolio</a>
+        <a class="back-link" id="back-home-link" href="/" data-i18n="nav_back">← Main Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ro" type="button" onclick="setLang('ro')">RO</button>
           <button class="lang-btn" id="btn-it" type="button" onclick="setLang('it')">IT</button>
         </div>
       </div>
@@ -596,14 +597,79 @@
         c2_d: "Se preferisci la tutela escrow tramite piattaforma freelance, puoi ordinare esattamente la stessa pipeline GDPR offline su Fiverr o Upwork.",
         btn_fiverr: "Ordina su Fiverr",
         btn_upwork: "Ordina su Upwork"
+      },
+      ro: {
+        nav_back: "← Portofoliu Principal",
+        hero_pill: "ZERO-CLOUD · GPU 100% OFFLINE · CONFORM GDPR UE",
+        hero_title: "Extracție <span>100% Privată GDPR din PDF &amp; Facturi</span> în CSV, Excel și SQL",
+        hero_sub: "Convertim PDF-uri native, scanări rotite la 300 DPI, facturi B2B, avize logistice DDT/CMR și tabele multi-linie în CSV curat, Excel (.xlsx cu foi Clean_Data + Audit_QA) și SQLite/SQL verificate matematic — procesate exclusiv pe hardware GPU izolat, fără OpenAI, Anthropic sau API-uri cloud externe.",
+        cta_pdf: "Descarcă Studiul de Caz (PDF, 3 Pagini)",
+        cta_test: "Solicită Test Gratuit 3 Pagini (0 €)",
+        kpi_1: "Benchmark Verificat Matematic",
+        kpi_2: "Zero Cloud Extern / Zero OpenAI",
+        kpi_3: "OCR Offline + Structurare GPU / Pagină",
+        kpi_4: "Ștergere Criptografică Post-Livrare",
+        proof_tag: "Output Real & Arhitectură",
+        proof_title: "Înainte → După: Scanare 300 DPI cu Zgomot în Excel & SQL Verificate",
+        proof_desc: "Fiecare înregistrare extrasă trece prin post-procesare deterministă: normalizare date ISO (YYYY-MM-DD), validare regex CUI/VAT/P.IVA UE și reconciliere matematică (Bază + TVA = Total cu toleranță ±0,02). Orice discrepanță este semnalată automat în foaia Audit_QA.",
+        s1_t: "Ingestie 300 DPI",
+        s1_d: "Detectează automat PDF-urile native vs. scanate/imagine și randează scanările curat la 300 DPI prin PyMuPDF.",
+        s2_t: "OCR Offline GPU + Schemă",
+        s2_d: "Reconstrucție layout RapidOCR combinată cu un model GPU izolat (Ollama/vLLM) constrâns prin scheme Pydantic JSON stricte.",
+        s3_t: "Audit Matematic Determinist",
+        s3_d: "Verifică Bază + TVA = Total, sumele pe linii, datele ISO și formatul VAT/P.IVA — marcând VERIFIED_OK vs. NEEDS_REVIEW.",
+        s4_t: "Export + Ștergere Shred",
+        s4_d: "Livrează CSV, XLSX formatat (Clean_Data + Audit_QA), SQLite + SQL DDL, urmate de ștergerea criptografică permanentă a fișierelor sursă.",
+        price_tag: "Pachete B2B Directe · 0% Comisioane Platformă",
+        price_title: "Loturi de Extracție la Preț Fix Transparent",
+        price_desc: "Facturare B2B UE directă, fără comisioane de intermediere. Trimite mai întâi 3 pagini eșantion pentru un test gratuit de acuratețe, fără obligații.",
+        p1_scope: "Până la 100 de pagini",
+        p1_time: "Livrare: 2 zile lucrătoare",
+        p1_l1: "• PDF-uri native și scanări la 300 DPI",
+        p1_l2: "• CSV curat + Excel (.xlsx)",
+        p1_l3: "• Foi Clean_Data + Audit_QA",
+        p1_l4: "• Validare matematică, date și VAT/CUI",
+        p1_l5: "• Procesare 100% offline conformă GDPR",
+        p_popular: "Cel Mai Popular",
+        p2_scope: "Până la 1.000 de pagini",
+        p2_time: "Livrare: 3 zile lucrătoare",
+        p2_l1: "• CSV + XLSX + SQLite și SQL DDL",
+        p2_l2: "• Scheme Pydantic JSON personalizate",
+        p2_l3: "• Facturi, DDT/CMR sau tabele dedicate",
+        p2_l4: "• Raport Audit JSON + metrici QA",
+        p2_l5: "• Confirmare ștergere criptografică date",
+        p3_scope: "Până la 5.000 pagini SAU Livrare Pipeline Docker/Python",
+        p3_time: "Livrare: 5 zile lucrătoare",
+        p3_l1: "• Lot pe GPU izolat (≤ 5.000 pagini)",
+        p3_l2: "• SAU predare cod sursă Python + Docker",
+        p3_l3: "• Gata pentru Ollama / vLLM GPU intern",
+        p3_l4: "• Export schemă Postgres / MySQL / ERP",
+        p3_l5: "• Runbook Cloud GPU + scripturi shred GDPR",
+        p_cta: "Solicită Acest Pachet",
+        fiscal_note: "<strong>Facturare B2B Directă (Fattura Elettronica SDI / Taxare Inversă UE):</strong> Vasile Bratu (VasileDev Group), P.IVA <code>IT04226190041</code>, Via Valcasotto 14, 12075 Garessio (CN), Italia — <em>Regime Forfettario (Art. 1, c. 54–89, L. 190/2014)</em>.",
+        c1_tag: "Contact Direct B2B · 0% Comision",
+        c1_t: "Începe cu un Test Gratuit pe 3 Pagini",
+        c1_d: "Trimite 3 PDF-uri eșantion (sau anonimizate) pe email ori WhatsApp Business. Primești fișierul Excel extras (Clean_Data + Audit_QA) și raportul JSON înainte de a comanda.",
+        c2_tag: "Preferi Escrow prin Platformă?",
+        c2_t: "Comandă prin Fiverr sau Upwork",
+        c2_d: "Dacă echipa de achiziții preferă protecție escrow pe etape, poți comanda exact același pipeline GDPR offline direct pe Fiverr sau Upwork.",
+        btn_fiverr: "Comandă pe Fiverr",
+        btn_upwork: "Comandă pe Upwork"
       }
     };
 
     function setLang(lang) {
-      const dict = I18N[lang] || I18N.en;
-      document.documentElement.lang = lang;
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      const safeLang = I18N[lang] ? lang : 'en';
+      const dict = I18N[safeLang];
+      document.documentElement.lang = safeLang;
+      ['en', 'ro', 'it'].forEach((code) => {
+        const btn = document.getElementById('btn-' + code);
+        if (btn) btn.classList.toggle('active', safeLang === code);
+      });
+      const backLink = document.getElementById('back-home-link');
+      if (backLink) {
+        backLink.setAttribute('href', safeLang === 'en' ? '/' : '/' + safeLang + '/');
+      }
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
         if (dict[k]) el.textContent = dict[k];
@@ -613,6 +679,14 @@
         if (dict[k]) el.innerHTML = dict[k];
       });
     }
+
+    (function initLangFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'ro' || q === 'it' || q === 'en') {
+        setLang(q);
+      }
+    })();
   </script>
 </body>
 </html>
