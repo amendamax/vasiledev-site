@@ -98,4 +98,15 @@
       <image:caption>Zero-Cloud Offline GPU OCR and Math-Verified Document Extraction by VasileDev Group</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://vasiledev.com/b2b-datasets/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vasiledev.com/b2b_leads_dashboard.webp</image:loc>
+      <image:title>Italy Solar PV &amp; BESS Installers Database 2026 (1,086 Verified Companies)</image:title>
+      <image:caption>GDPR-Compliant B2B Dataset of 1,086 Verified Italian Solar PV &amp; BESS Installers by VasileDev Group</image:caption>
+    </image:image>
+  </url>
 </urlset>
