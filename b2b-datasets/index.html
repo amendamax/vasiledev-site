@@ -362,6 +362,7 @@
       </a>
       <div class="nav-actions">
         <a class="back-link" id="back-home-link" href="/" data-i18n="nav_back">← Main Portfolio</a>
+        <a class="back-link" id="cross-offer-link" href="/gdpr-pdf-extraction/?lang=en" data-i18n="nav_gdpr">GDPR PDF OCR</a>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
           <button class="lang-btn" id="btn-it" type="button" onclick="setLang('it')">IT</button>
@@ -635,7 +636,7 @@
 
   <footer>
     <div class="container">
-      Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | P.IVA IT04226190041 | Garessio (CN), Italia | <a href="mailto:info@vasiledev.com" style="color:#38bdf8;text-decoration:none;">info@vasiledev.com</a> | WhatsApp Business: <a href="https://wa.me/393209481876" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">+39 320 948 1876</a>
+      Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | P.IVA IT04226190041 | Garessio (CN), Italia | <a href="mailto:info@vasiledev.com" style="color:#38bdf8;text-decoration:none;">info@vasiledev.com</a> | WhatsApp Business: <a href="https://wa.me/393209481876" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">+39 320 948 1876</a> | <a href="/" style="color:#38bdf8;text-decoration:none;">vasiledev.com</a> · <a href="/gdpr-pdf-extraction/" style="color:#38bdf8;text-decoration:none;">GDPR PDF OCR</a>
     </div>
   </footer>
 
@@ -884,6 +885,10 @@
       const backLink = document.getElementById('back-home-link');
       if (backLink) {
         backLink.setAttribute('href', safeLang === 'en' ? '/' : '/' + safeLang + '/');
+      }
+      const crossLink = document.getElementById('cross-offer-link');
+      if (crossLink) {
+        crossLink.setAttribute('href', '/gdpr-pdf-extraction/?lang=' + safeLang);
       }
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');

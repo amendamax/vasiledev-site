@@ -293,6 +293,7 @@
       </a>
       <div class="nav-actions">
         <a class="back-link" id="back-home-link" href="/" data-i18n="nav_back">← Main Portfolio</a>
+        <a class="back-link" id="cross-offer-link" href="/b2b-datasets/?lang=en" data-i18n="nav_datasets">B2B Datasets</a>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
           <button class="lang-btn" id="btn-ro" type="button" onclick="setLang('ro')">RO</button>
@@ -474,7 +475,7 @@
 
   <footer>
     <div class="container">
-      © 2026 VasileDev Group — Vasile Bratu · P.IVA IT04226190041 · Garessio (CN), Italy · <a href="/" style="color:#38bdf8;text-decoration:none;">vasiledev.com</a>
+      © 2026 VasileDev Group — Vasile Bratu · P.IVA IT04226190041 · Garessio (CN), Italy · <a href="/" style="color:#38bdf8;text-decoration:none;">vasiledev.com</a> · <a href="/b2b-datasets/" style="color:#38bdf8;text-decoration:none;">B2B Datasets</a>
     </div>
   </footer>
 
@@ -482,6 +483,7 @@
     const I18N = {
       en: {
         nav_back: "← Main Portfolio",
+        nav_datasets: "B2B Datasets",
         hero_pill: "ZERO-CLOUD · 100% OFFLINE GPU · EU GDPR COMPLIANT",
         hero_title: "100% Private <span>GDPR PDF &amp; Invoice Extraction</span> to CSV, Excel &amp; SQL",
         hero_sub: "Convert native PDFs, rotated 300 DPI scans, B2B invoices, logistics DDT/CMR notes, and multi-line tables into clean, math-verified CSV, Excel (.xlsx with Clean_Data + Audit_QA tabs), and SQLite/SQL — processed exclusively on isolated GPU hardware with zero OpenAI, Anthropic, or third-party cloud APIs.",
@@ -540,6 +542,7 @@
       },
       it: {
         nav_back: "← Portfolio Principale",
+        nav_datasets: "Dataset B2B",
         hero_pill: "ZERO-CLOUD · GPU 100% OFFLINE · CONFORME GDPR UE",
         hero_title: "Estrazione <span>PDF &amp; Fatture 100% Privata GDPR</span> in CSV, Excel e SQL",
         hero_sub: "Convertiamo PDF nativi, scansioni 300 DPI, fatture B2B, DDT/CMR logistici e tabelle multi-riga in CSV, Excel (.xlsx con fogli Clean_Data + Audit_QA) e SQLite/SQL verificati matematicamente — elaborati esclusivamente su GPU isolata senza OpenAI, Anthropic o API cloud esterne.",
@@ -598,6 +601,7 @@
       },
       ro: {
         nav_back: "← Portofoliu Principal",
+        nav_datasets: "Baze Date B2B",
         hero_pill: "ZERO-CLOUD · GPU 100% OFFLINE · CONFORM GDPR UE",
         hero_title: "Extracție <span>100% Privată GDPR din PDF &amp; Facturi</span> în CSV, Excel și SQL",
         hero_sub: "Convertim PDF-uri native, scanări rotite la 300 DPI, facturi B2B, avize logistice DDT/CMR și tabele multi-linie în CSV curat, Excel (.xlsx cu foi Clean_Data + Audit_QA) și SQLite/SQL verificate matematic — procesate exclusiv pe hardware GPU izolat, fără OpenAI, Anthropic sau API-uri cloud externe.",
@@ -667,6 +671,10 @@
       const backLink = document.getElementById('back-home-link');
       if (backLink) {
         backLink.setAttribute('href', safeLang === 'en' ? '/' : '/' + safeLang + '/');
+      }
+      const crossLink = document.getElementById('cross-offer-link');
+      if (crossLink) {
+        crossLink.setAttribute('href', '/b2b-datasets/?lang=' + safeLang);
       }
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
