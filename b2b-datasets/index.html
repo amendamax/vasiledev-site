@@ -426,6 +426,66 @@
       font-size: 0.84rem; color: var(--muted); text-align: center;
     }
 
+    /* B2B Order Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(4, 10, 22, 0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .order-modal {
+      background: var(--bg-card); border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 18px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto;
+      padding: 26px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); position: relative;
+    }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px;
+    }
+    .modal-close {
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border); color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .modal-pkg-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--emerald); background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .modal-option {
+      background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .modal-option.active-opt { border-color: var(--emerald); }
+    .modal-option h4 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .modal-option p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.76rem; font-weight: 600; color: #cbd5e1; }
+    .form-field input {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; color: var(--text); font-size: 0.86rem; font-family: inherit;
+    }
+    .form-field input:focus { outline: none; border-color: var(--cyan); }
+    .order-preview {
+      width: 100%; min-height: 158px; resize: vertical;
+      background: #070d18; border: 1px solid var(--border); border-radius: 10px;
+      color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; line-height: 1.5; padding: 12px; margin-bottom: 12px;
+    }
+    .method-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; margin-bottom: 10px;
+      background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .order-modal { padding: 18px; }
+    }
+
     @media (max-width: 960px) {
       .kpi-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-item { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
@@ -469,8 +529,8 @@
         <a class="btn btn-primary" href="#pricing" data-i18n="cta_catalog">
           Explore 4 European Packages (199 € – 499 €) →
         </a>
-        <a class="btn btn-secondary" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20European%20Solar%20%26%20BESS%202026" data-i18n="cta_req_sample">
-          Request Free SAMPLE_25 (Email)
+        <a class="btn btn-secondary" href="#samples" data-i18n="cta_req_sample">
+          Download Free SAMPLE_25 ↓
         </a>
         <a class="btn btn-outline" href="https://huggingface.co/datasets/vasiledev/italy-solar-bess-installers-2026-sample" target="_blank" rel="noopener" data-i18n="cta_hf">
           Inspect Public Sample on Hugging Face ↗
@@ -608,11 +668,12 @@
               <li data-i18n="p_dach_l3">• Switzerland (CH): 238 companies across 19 Cantons</li>
               <li data-i18n="p_dach_l4">• 100% live DNS MX · 0% freemail · 0% personal emails</li>
               <li data-i18n="p_dach_l5">• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md</li>
+              <li data-i18n="p_sample_bullet">• Public SAMPLE_25: Direct download + Hugging Face, Kaggle &amp; GitHub (CC BY 4.0)</li>
             </ul>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" id="checkout-dach" href="mailto:info@vasiledev.com?subject=B2B%20Order%20-%20DACH%20Solar%20%26%20BESS%202026%20(1,468%20Firms%20-%20299%20EUR)" data-i18n="cta_order_dach">Order DACH (299 € · SDI / SEPA)</a>
-            <a class="btn btn-outline btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20DACH%20Solar%20%26%20BESS%202026" data-i18n="cta_sample_dach">Request Free SAMPLE_25 (DACH)</a>
+            <button type="button" class="btn btn-primary" id="checkout-dach" onclick="openOrderModal('dach')" data-i18n="cta_order_dach">Order DACH (299 € · SEPA / PayPal)</button>
+            <a class="btn btn-outline btn-sm" href="./samples/DACH_Solar_BESS_SAMPLE_25.xlsx" download data-i18n="cta_sample_dach">Download Free SAMPLE_25 (DACH .XLSX)</a>
           </div>
         </div>
 
@@ -632,11 +693,12 @@
               <li data-i18n="p_fr_l3">• 100% SIREN disclosed + 100% public business phone</li>
               <li data-i18n="p_fr_l4">• 100% live DNS MX · 0% freemail · 0% personal emails</li>
               <li data-i18n="p_fr_l5">• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md</li>
+              <li data-i18n="p_sample_bullet">• Public SAMPLE_25: Direct download + Hugging Face, Kaggle &amp; GitHub (CC BY 4.0)</li>
             </ul>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" id="checkout-fr" href="mailto:info@vasiledev.com?subject=B2B%20Order%20-%20France%20QualiPV%20RGE%202026%20(846%20Firms%20-%20199%20EUR)" data-i18n="cta_order_fr">Order France RGE (199 € · SDI / SEPA)</a>
-            <a class="btn btn-outline btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20France%20QualiPV%20RGE%202026" data-i18n="cta_sample_fr">Request Free SAMPLE_25 (FR)</a>
+            <button type="button" class="btn btn-primary" id="checkout-fr" onclick="openOrderModal('france')" data-i18n="cta_order_fr">Order France RGE (199 € · SEPA / PayPal)</button>
+            <a class="btn btn-outline btn-sm" href="./samples/france_solar_bess_SAMPLE_25.xlsx" download data-i18n="cta_sample_fr">Download Free SAMPLE_25 (FR .XLSX)</a>
           </div>
         </div>
 
@@ -654,13 +716,13 @@
               <li data-i18n="p_it_l1">• 1,086 unique companies across all 20/20 Italian regions</li>
               <li data-i18n="p_it_l2">• 0% PEC mailboxes · 0% freemail · 0% personal emails</li>
               <li data-i18n="p_it_l3">• 100% live DNS MX validated corporate role emails</li>
-              <li data-i18n="p_it_l4">• Public SAMPLE_25 available directly &amp; on Hugging Face</li>
+              <li data-i18n="p_sample_bullet">• Public SAMPLE_25: Direct download + Hugging Face, Kaggle &amp; GitHub (CC BY 4.0)</li>
               <li data-i18n="p_it_l5">• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md</li>
             </ul>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" id="checkout-it" href="mailto:info@vasiledev.com?subject=B2B%20Order%20-%20Italy%20Solar%20%26%20BESS%202026%20(1,086%20Firms%20-%20199%20EUR)" data-i18n="cta_order_it">Order Italy (199 € · SDI / SEPA)</a>
-            <a class="btn btn-outline btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20Italy%20Solar%20%26%20BESS%202026" data-i18n="cta_sample_it">Request Free SAMPLE_25 (IT)</a>
+            <button type="button" class="btn btn-primary" id="checkout-it" onclick="openOrderModal('italy')" data-i18n="cta_order_it">Order Italy (199 € · SEPA / PayPal)</button>
+            <a class="btn btn-outline btn-sm" href="./samples/SAMPLE_25_italy_solar_bess_2026.xlsx" download data-i18n="cta_sample_it">Download Free SAMPLE_25 (IT .XLSX)</a>
           </div>
         </div>
 
@@ -682,11 +744,12 @@
               <li data-i18n="p_eu_l3">• 0% freemail, 0% PEC, 0% personal emails (full EU GDPR B2B)</li>
               <li data-i18n="p_eu_l4">• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md</li>
               <li data-i18n="p_eu_l5">• Official Fattura Elettronica SDI / SEPA B2B invoice included</li>
+              <li data-i18n="p_sample_bullet">• Public SAMPLE_25: Direct download + Hugging Face, Kaggle &amp; GitHub (CC BY 4.0)</li>
             </ul>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" id="checkout-bundle" href="mailto:info@vasiledev.com?subject=B2B%20Order%20-%20Complete%20Europe%20Bundle%202026%20(3,400%20Firms%20-%20499%20EUR)" data-i18n="cta_order_eu">Order Complete Europe Bundle (499 € · SDI / SEPA)</a>
-            <a class="btn btn-secondary btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20Complete%20Europe%20Bundle%202026" data-i18n="cta_sample_eu">Request Free SAMPLE_25 (All 5 Markets)</a>
+            <button type="button" class="btn btn-primary" id="checkout-bundle" onclick="openOrderModal('eu_bundle')" data-i18n="cta_order_eu">Order Complete Europe Bundle (499 € · SEPA / PayPal)</button>
+            <a class="btn btn-secondary btn-sm" href="#samples" data-i18n="cta_sample_eu">Download Free SAMPLE_25 (All 5 Markets) ↓</a>
           </div>
         </div>
       </div>
@@ -843,32 +906,243 @@
     </div>
   </footer>
 
+  <!-- B2B ORDER MODAL (OPTION A: SEPA / SDI INVOICE + OPTION B: PAYPAL BUSINESS) -->
+  <div class="modal-backdrop" id="order-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-pkg-title" onclick="if(event.target===this) closeOrderModal()">
+    <div class="order-modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-pkg-badge" id="modal-pkg-badge">B2B ORDER</span>
+          <h3 id="modal-pkg-title" style="font-size:1.35rem;margin-bottom:4px;">Order Package</h3>
+          <div id="modal-pkg-meta" style="font-size:0.86rem;color:#38bdf8;font-weight:600;">One-time B2B license · 0% VAT · Instant digital delivery</div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close modal" onclick="closeOrderModal()">&times;</button>
+      </div>
+
+      <!-- OPTION A: DIRECT B2B INVOICE & SEPA TRANSFER -->
+      <div class="modal-option active-opt" id="modal-opt-a">
+        <h4 data-i18n="m_opt_a_t">Option A — Direct B2B Invoice &amp; SEPA Transfer (0% fee · Fattura SDI / EU Reverse Charge)</h4>
+        <p data-i18n="m_opt_a_d">Fill in your company billing details below to generate your complete B2B order text. Copy for Gmail/Zoho/Outlook webmail or open directly in your email app (never blank).</p>
+        <div class="method-pill" id="modal-method-pill">Selected method: SEPA Bank Transfer (0% fee · Direct B2B Invoice)</div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="f-company" data-i18n="m_lbl_company">Company Name</label>
+            <input id="f-company" type="text" placeholder="e.g. SolarTech GmbH / S.r.l." oninput="updateOrderPreview()">
+          </div>
+          <div class="form-field">
+            <label for="f-vat" data-i18n="m_lbl_vat">VAT / P.IVA</label>
+            <input id="f-vat" type="text" placeholder="e.g. DE123456789 / IT01234567890" oninput="updateOrderPreview()">
+          </div>
+          <div class="form-field">
+            <label for="f-sdi" data-i18n="m_lbl_sdi">Codice SDI / PEC (Italy only)</label>
+            <input id="f-sdi" type="text" placeholder="Optional — Italy only (7-char SDI or PEC)" oninput="updateOrderPreview()">
+          </div>
+          <div class="form-field">
+            <label for="f-email" data-i18n="m_lbl_email">Delivery Email</label>
+            <input id="f-email" type="email" placeholder="e.g. procurement@company.com" oninput="updateOrderPreview()">
+          </div>
+          <div class="form-field full">
+            <label for="f-address" data-i18n="m_lbl_address">Billing Address &amp; Country</label>
+            <input id="f-address" type="text" placeholder="Street, ZIP, City, Country" oninput="updateOrderPreview()">
+          </div>
+        </div>
+
+        <textarea id="order-preview" class="order-preview" readonly aria-label="Generated B2B Order Text"></textarea>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-copy-order" onclick="copyOrderText()" data-i18n="m_btn_copy">Copy Order Text + info@vasiledev.com</button>
+          <a class="btn btn-secondary btn-sm" id="btn-mailto-order" href="mailto:info@vasiledev.com" data-i18n="m_btn_mailto">Open in Email App</a>
+        </div>
+      </div>
+
+      <!-- OPTION B: INSTANT PAYMENT VIA PAYPAL BUSINESS -->
+      <div class="modal-option" id="modal-opt-b">
+        <h4 data-i18n="m_opt_b_t">Option B — Instant Payment via PayPal Business (Card / PayPal)</h4>
+        <p data-i18n="m_opt_b_d">Prefer immediate card or PayPal settlement? Pay directly via PayPal Business or request a PayPal Business invoice with instant digital delivery and 14-day refund policy.</p>
+        <div class="btn-stack" id="modal-paypal-actions"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Direct B2B checkout slots (PayPal Business / instant invoice links).
-    // Leave empty to route seamlessly to direct B2B Invoice (SEPA Bank Transfer / PayPal Business) via info@vasiledev.com.
-    const CHECKOUT_URLS = {
+    // Direct PayPal Business checkout links (populate when live; leave "" to pre-select PayPal Business Invoice in modal).
+    const PAYPAL_CHECKOUT_URLS = {
+      italy: "",
+      france: "",
       dach: "",
-      fr: "",
-      it: "",
-      bundle: ""
+      eu_bundle: ""
     };
 
-    (function initCheckoutButtons() {
-      const mapping = [
-        ["checkout-dach", CHECKOUT_URLS.dach],
-        ["checkout-fr", CHECKOUT_URLS.fr],
-        ["checkout-it", CHECKOUT_URLS.it],
-        ["checkout-bundle", CHECKOUT_URLS.bundle]
-      ];
-      mapping.forEach(([id, url]) => {
-        if (!url || !url.trim()) return;
-        const btn = document.getElementById(id);
+    const ORDER_PACKAGES = {
+      dach: {
+        key: "dach",
+        badge: "AT + CH + DE · DACH",
+        name: "Austria + Switzerland + Germany (DACH) Solar PV & BESS 2026",
+        firms: "1,468 audited installers",
+        price: "299 €",
+        sku: "VD-B2B-DACH-2026"
+      },
+      france: {
+        key: "france",
+        badge: "FR · ADEME / RGE / QualiPV",
+        name: "France Strict QualiPV / RGE Solar PV & BESS 2026",
+        firms: "846 certified installers (100% SIREN)",
+        price: "199 €",
+        sku: "VD-B2B-FR-2026"
+      },
+      italy: {
+        key: "italy",
+        badge: "IT · 20/20 Regions · 0% PEC",
+        name: "Italy Solar PV & BESS Installers 2026",
+        firms: "1,086 audited installers",
+        price: "199 €",
+        sku: "VD-B2B-IT-2026"
+      },
+      eu_bundle: {
+        key: "eu_bundle",
+        badge: "AT + CH + DE + FR + IT · OVERLAP=0",
+        name: "Complete Europe Bundle 2026 (All 5 Markets)",
+        firms: "3,400 unique audited installers",
+        price: "499 €",
+        sku: "VD-B2B-EU-BUNDLE-2026"
+      }
+    };
+
+    let currentLang = "en";
+    let activePackageKey = "eu_bundle";
+    let activePaymentMethod = "SEPA";
+
+    function openOrderModal(pkgKey) {
+      activePackageKey = ORDER_PACKAGES[pkgKey] ? pkgKey : "eu_bundle";
+      activePaymentMethod = "SEPA";
+      const pkg = ORDER_PACKAGES[activePackageKey];
+      document.getElementById("modal-pkg-badge").textContent = pkg.badge + " · " + pkg.sku;
+      document.getElementById("modal-pkg-title").textContent = pkg.name + " — " + pkg.price;
+      document.getElementById("modal-pkg-meta").textContent = pkg.firms + " · UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md";
+      renderPayPalOption();
+      updateOrderPreview();
+      document.getElementById("order-modal-backdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOrderModal() {
+      document.getElementById("order-modal-backdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function selectPayPalInvoice() {
+      activePaymentMethod = "PAYPAL";
+      updateOrderPreview();
+      const optA = document.getElementById("modal-opt-a");
+      if (optA) optA.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderPayPalOption() {
+      const container = document.getElementById("modal-paypal-actions");
+      if (!container) return;
+      const pkg = ORDER_PACKAGES[activePackageKey];
+      const dict = I18N[currentLang] || I18N.en;
+      const url = (PAYPAL_CHECKOUT_URLS[activePackageKey] || "").trim();
+      container.innerHTML = "";
+      if (url) {
+        const a = document.createElement("a");
+        a.className = "btn btn-primary btn-sm";
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = (dict.m_btn_pp_now || "Pay Now via PayPal Business") + " (" + pkg.price + ") ↗";
+        container.appendChild(a);
+      } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-secondary btn-sm";
+        btn.onclick = selectPayPalInvoice;
+        btn.textContent = (dict.m_btn_pp_req || "Request PayPal Business Invoice") + " (" + pkg.price + ")";
+        container.appendChild(btn);
+      }
+    }
+
+    function buildOrderBody() {
+      const pkg = ORDER_PACKAGES[activePackageKey];
+      const company = (document.getElementById("f-company").value || "").trim() || "[Company Name]";
+      const vat = (document.getElementById("f-vat").value || "").trim() || "[VAT / P.IVA]";
+      const sdi = (document.getElementById("f-sdi").value || "").trim() || "N/A";
+      const address = (document.getElementById("f-address").value || "").trim() || "[Billing Address & Country]";
+      const deliveryEmail = (document.getElementById("f-email").value || "").trim() || "[Delivery Email]";
+      const methodLabel = activePaymentMethod === "PAYPAL"
+        ? "PayPal Business (Card / PayPal Invoice)"
+        : "SEPA Bank Transfer (0% fee · Direct B2B Invoice / Fattura SDI)";
+
+      return [
+        "Hello VasileDev Group,",
+        "",
+        "We would like to order the following B2B Market Intelligence Dataset:",
+        "- Package: " + pkg.name,
+        "- SKU: " + pkg.sku,
+        "- Price: " + pkg.price + " (0% VAT — Italian Regime Forfettario, P.IVA IT04226190041)",
+        "- Preferred Payment Method: " + methodLabel,
+        "",
+        "Company Billing Details:",
+        "- Company Name: " + company,
+        "- VAT / P.IVA: " + vat,
+        "- Codice SDI / PEC (Italy only): " + sdi,
+        "- Billing Address & Country: " + address,
+        "- Delivery Email: " + deliveryEmail,
+        "",
+        "Please send the B2B invoice / payment link for immediate digital delivery (.csv + .xlsx + DATA_DICTIONARY_AND_AUDIT.md).",
+        "",
+        "Best regards,"
+      ].join("\n");
+    }
+
+    function updateOrderPreview() {
+      const pkg = ORDER_PACKAGES[activePackageKey];
+      const dict = I18N[currentLang] || I18N.en;
+      const pill = document.getElementById("modal-method-pill");
+      if (pill) {
+        pill.textContent = activePaymentMethod === "PAYPAL"
+          ? (dict.m_pill_pp || "Selected method: PayPal Business Invoice (Card / PayPal)")
+          : (dict.m_pill_sepa || "Selected method: SEPA Bank Transfer (0% fee · Direct B2B Invoice)");
+      }
+      const body = buildOrderBody();
+      const preview = document.getElementById("order-preview");
+      if (preview) preview.value = body;
+
+      const subject = "B2B Order [" + pkg.sku + "] - " + pkg.name + " (" + pkg.price + " · " + (activePaymentMethod === "PAYPAL" ? "PayPal Business" : "SEPA") + ")";
+      const mailtoLink = document.getElementById("btn-mailto-order");
+      if (mailtoLink) {
+        mailtoLink.setAttribute("href", "mailto:info@vasiledev.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+      }
+    }
+
+    function copyOrderText() {
+      const pkg = ORDER_PACKAGES[activePackageKey];
+      const dict = I18N[currentLang] || I18N.en;
+      const subject = "B2B Order [" + pkg.sku + "] - " + pkg.name + " (" + pkg.price + " · " + (activePaymentMethod === "PAYPAL" ? "PayPal Business" : "SEPA") + ")";
+      const fullClipboard = "To: info@vasiledev.com\nSubject: " + subject + "\n\n" + buildOrderBody();
+      const btn = document.getElementById("btn-copy-order");
+
+      function showCopied() {
         if (!btn) return;
-        btn.setAttribute("href", url.trim());
-        btn.setAttribute("target", "_blank");
-        btn.setAttribute("rel", "noopener");
-      });
-    })();
+        const orig = dict.m_btn_copy || "Copy Order Text + info@vasiledev.com";
+        btn.textContent = dict.m_btn_copied || "Copied! ✓";
+        setTimeout(() => { btn.textContent = orig; }, 2400);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullClipboard).then(showCopied).catch(() => {
+          const ta = document.getElementById("order-preview");
+          if (ta) { ta.select(); document.execCommand("copy"); showCopied(); }
+        });
+      } else {
+        const ta = document.getElementById("order-preview");
+        if (ta) { ta.select(); document.execCommand("copy"); showCopied(); }
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeOrderModal();
+    });
 
     const I18N = {
       en: {
@@ -878,7 +1152,7 @@
         hero_title: "<span>European Solar PV &amp; BESS Installers</span> Database 2026",
         hero_sub: "Audited B2B catalog of 3,400 unique Solar PV & Battery Energy Storage (BESS) installers across 5 core European markets: DACH (Austria, Switzerland, Germany — 1,468), France Strict QualiPV/RGE (846), and Italy (1,086). Zero cross-country overlap (OVERLAP=0), 100% live DNS MX validated corporate role emails, 0% freemail, 0% PEC, and 0% personal emails.",
         cta_catalog: "Explore 4 European Packages (199 € – 499 €) →",
-        cta_req_sample: "Request Free SAMPLE_25 (Email)",
+        cta_req_sample: "Download Free SAMPLE_25 ↓",
         cta_hf: "Inspect Public Sample on Hugging Face ↗",
         kpi_1: "Unique Audited Companies (OVERLAP=0)",
         kpi_2: "AT · CH · DE · FR · IT Full Coverage",
@@ -908,8 +1182,8 @@
         p_dach_l3: "• Switzerland (CH): 238 companies across 19 Cantons",
         p_dach_l4: "• 100% live DNS MX · 0% freemail · 0% personal emails",
         p_dach_l5: "• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_dach: "Order DACH (299 € · SDI / SEPA)",
-        cta_sample_dach: "Request Free SAMPLE_25 (DACH)",
+        cta_order_dach: "Order DACH (299 € · SEPA / PayPal)",
+        cta_sample_dach: "Download Free SAMPLE_25 (DACH .XLSX)",
         p_fr_name: "France (Strict QualiPV / RGE)",
         p_fr_scope: "846 Certified Solar PV, BESS & Heat Pump Installers",
         p_fr_l1: "• 846 certified companies across 13/13 metropolitan regions",
@@ -917,17 +1191,17 @@
         p_fr_l3: "• 100% SIREN disclosed + 100% public business phone",
         p_fr_l4: "• 100% live DNS MX · 0% freemail · 0% personal emails",
         p_fr_l5: "• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_fr: "Order France RGE (199 € · SDI / SEPA)",
-        cta_sample_fr: "Request Free SAMPLE_25 (FR)",
+        cta_order_fr: "Order France RGE (199 € · SEPA / PayPal)",
+        cta_sample_fr: "Download Free SAMPLE_25 (FR .XLSX)",
         p_it_name: "Italy (IT)",
         p_it_scope: "1,086 Audited Solar PV & BESS Installers",
         p_it_l1: "• 1,086 unique companies across all 20/20 Italian regions",
         p_it_l2: "• 0% PEC mailboxes · 0% freemail · 0% personal emails",
         p_it_l3: "• 100% live DNS MX validated corporate role emails",
-        p_it_l4: "• Public SAMPLE_25 available directly & on Hugging Face",
+        p_sample_bullet: "• Public SAMPLE_25: Direct download + Hugging Face, Kaggle & GitHub (CC BY 4.0)",
         p_it_l5: "• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_it: "Order Italy (199 € · SDI / SEPA)",
-        cta_sample_it: "Request Free SAMPLE_25 (IT)",
+        cta_order_it: "Order Italy (199 € · SEPA / PayPal)",
+        cta_sample_it: "Download Free SAMPLE_25 (IT .XLSX)",
         p_best_value: "Complete Europe · Save 198 €",
         p_eu_name: "Complete Europe Bundle",
         p_eu_scope: "3,400 Unique Audited Installers (All 5 Markets)",
@@ -937,8 +1211,8 @@
         p_eu_l3: "• 0% freemail, 0% PEC, 0% personal emails (full EU GDPR B2B)",
         p_eu_l4: "• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
         p_eu_l5: "• Official Fattura Elettronica SDI / SEPA B2B invoice included",
-        cta_order_eu: "Order Complete Europe Bundle (499 € · SDI / SEPA)",
-        cta_sample_eu: "Request Free SAMPLE_25 (All 5 Markets)",
+        cta_order_eu: "Order Complete Europe Bundle (499 € · SEPA / PayPal)",
+        cta_sample_eu: "Download Free SAMPLE_25 (All 5 Markets) ↓",
         fiscal_note: "<strong>B2B Invoicing &amp; Payment Methods:</strong> Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | P.IVA <code>IT04226190041</code> (Italian <em>Regime Forfettario</em> — 0% VAT applied per Art. 1, c. 54-89 L. 190/2014) | Garessio (CN), Italia | <strong>SEPA Bank Transfer (0% fee, direct B2B invoice / Fattura Elettronica SDI)</strong> &amp; <strong>PayPal Business</strong> · Instant digital delivery &amp; 14-day refund policy | <a href=\"mailto:info@vasiledev.com\" style=\"color:#38bdf8;text-decoration:none;\">info@vasiledev.com</a> | WhatsApp Business: <a href=\"https://wa.me/393209481876\" target=\"_blank\" rel=\"noopener\" style=\"color:#38bdf8;text-decoration:none;\">+39 320 948 1876</a>.",
         smp_tag: "Public Verification Samples (SAMPLE_25 · CC BY 4.0)",
         smp_title: "Verify Real Data Hygiene Before Ordering",
@@ -971,7 +1245,23 @@
         tr_c4_d: "Every structured public registry directory and verified B2B market intelligence dataset is compiled exclusively from official public registries (ADEME/RGE, WKO, corporate Impressum disclosures) and contains strictly functional corporate role addresses (<code>info@</code>, <code>office@</code>, <code>commerciale@</code>, etc.). Zero personal consumer data (0% PII, 0% freemail, 0% PEC). Full disclosures are available on our <a href=\"/privacy/\" style=\"color:#38bdf8;text-decoration:none;\">Privacy Policy</a> page.",
         footer_terms: "Terms of Service",
         footer_refund: "Refund Policy",
-        footer_privacy: "Privacy Policy"
+        footer_privacy: "Privacy Policy",
+        m_opt_a_t: "Option A — Direct B2B Invoice & SEPA Transfer (0% fee · Fattura SDI / EU Reverse Charge)",
+        m_opt_a_d: "Fill in your company billing details below to generate your complete B2B order text. Copy for Gmail/Zoho/Outlook webmail or open directly in your email app (never blank).",
+        m_lbl_company: "Company Name",
+        m_lbl_vat: "VAT / P.IVA",
+        m_lbl_sdi: "Codice SDI / PEC (Italy only)",
+        m_lbl_email: "Delivery Email",
+        m_lbl_address: "Billing Address & Country",
+        m_btn_copy: "Copy Order Text + info@vasiledev.com",
+        m_btn_copied: "Copied! ✓",
+        m_btn_mailto: "Open in Email App",
+        m_opt_b_t: "Option B — Instant Payment via PayPal Business (Card / PayPal)",
+        m_opt_b_d: "Prefer immediate card or PayPal settlement? Pay directly via PayPal Business or request a PayPal Business invoice with instant digital delivery and 14-day refund policy.",
+        m_btn_pp_now: "Pay Now via PayPal Business",
+        m_btn_pp_req: "Request PayPal Business Invoice",
+        m_pill_sepa: "Selected method: SEPA Bank Transfer (0% fee · Direct B2B Invoice)",
+        m_pill_pp: "Selected method: PayPal Business Invoice (Card / PayPal)"
       },
       it: {
         nav_back: "← Portfolio Principale",
@@ -980,7 +1270,7 @@
         hero_title: "Database Europeo <span>Installatori Fotovoltaico &amp; BESS</span> 2026",
         hero_sub: "Catalogo B2B auditato di 3.400 installatori unici di impianti fotovoltaici e sistemi di accumulo BESS in 5 mercati europei chiave: DACH (Austria, Svizzera, Germania — 1.468), Francia Strict QualiPV/RGE (846) e Italia (1.086). Zero duplicati transfrontalieri (OVERLAP=0), 100% email aziendali di ruolo con DNS MX live, 0% freemail, 0% PEC e 0% email personali.",
         cta_catalog: "Scopri i 4 Pacchetti Europei (199 € – 499 €) →",
-        cta_req_sample: "Richiedi SAMPLE_25 Gratuito (Email)",
+        cta_req_sample: "Scarica SAMPLE_25 Gratuito ↓",
         cta_hf: "Esplora Campione Pubblico su Hugging Face ↗",
         kpi_1: "Aziende Uniche Auditate (OVERLAP=0)",
         kpi_2: "Copertura Completa AT · CH · DE · FR · IT",
@@ -1010,8 +1300,8 @@
         p_dach_l3: "• Svizzera (CH): 238 aziende su 19 Cantoni",
         p_dach_l4: "• 100% DNS MX live · 0% freemail · 0% email personali",
         p_dach_l5: "• .csv UTF-8 BOM + .xlsx multi-foglio + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_dach: "Ordina DACH (299 € · SDI / SEPA)",
-        cta_sample_dach: "Richiedi SAMPLE_25 Gratuito (DACH)",
+        cta_order_dach: "Ordina DACH (299 € · SEPA / PayPal)",
+        cta_sample_dach: "Scarica SAMPLE_25 Gratuito (DACH .XLSX)",
         p_fr_name: "Francia (Strict QualiPV / RGE)",
         p_fr_scope: "846 Installatori Certificati ADEME / France Rénov'",
         p_fr_l1: "• 846 aziende certificate su 13/13 regioni metropolitane",
@@ -1019,17 +1309,17 @@
         p_fr_l3: "• 100% SIREN verificato + 100% telefono aziendale pubblico",
         p_fr_l4: "• 100% DNS MX live · 0% freemail · 0% email personali",
         p_fr_l5: "• .csv UTF-8 BOM + .xlsx multi-foglio + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_fr: "Ordina Francia RGE (199 € · SDI / SEPA)",
-        cta_sample_fr: "Richiedi SAMPLE_25 Gratuito (FR)",
+        cta_order_fr: "Ordina Francia RGE (199 € · SEPA / PayPal)",
+        cta_sample_fr: "Scarica SAMPLE_25 Gratuito (FR .XLSX)",
         p_it_name: "Italia (IT)",
         p_it_scope: "1.086 Installatori Fotovoltaico & BESS Auditati",
         p_it_l1: "• 1.086 aziende uniche su tutte le 20/20 regioni italiane",
         p_it_l2: "• 0% caselle PEC · 0% freemail · 0% email personali",
         p_it_l3: "• 100% email aziendali di ruolo validate DNS MX live",
-        p_it_l4: "• SAMPLE_25 pubblico scaricabile subito & su Hugging Face",
+        p_sample_bullet: "• SAMPLE_25 pubblico: Download diretto + Hugging Face, Kaggle & GitHub (CC BY 4.0)",
         p_it_l5: "• .csv UTF-8 BOM + .xlsx multi-foglio + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_it: "Ordina Italia (199 € · SDI / SEPA)",
-        cta_sample_it: "Richiedi SAMPLE_25 Gratuito (IT)",
+        cta_order_it: "Ordina Italia (199 € · SEPA / PayPal)",
+        cta_sample_it: "Scarica SAMPLE_25 Gratuito (IT .XLSX)",
         p_best_value: "Europa Completa · Risparmi 198 €",
         p_eu_name: "Bundle Europa Completo",
         p_eu_scope: "3.400 Aziende Uniche Auditate (Tutti i 5 Mercati)",
@@ -1039,8 +1329,8 @@
         p_eu_l3: "• 0% freemail, 0% PEC, 0% email personali (piena conformità GDPR B2B)",
         p_eu_l4: "• .csv UTF-8 BOM + .xlsx multi-foglio + DATA_DICTIONARY_AND_AUDIT.md",
         p_eu_l5: "• Fattura Elettronica SDI / bonifico SEPA B2B inclusa",
-        cta_order_eu: "Ordina Bundle Europa Completo (499 € · SDI / SEPA)",
-        cta_sample_eu: "Richiedi SAMPLE_25 Gratuito (Tutti i 5 Mercati)",
+        cta_order_eu: "Ordina Bundle Europa Completo (499 € · SEPA / PayPal)",
+        cta_sample_eu: "Scarica SAMPLE_25 Gratuito (Tutti i 5 Mercati) ↓",
         fiscal_note: "<strong>Fatturazione B2B &amp; Metodi di Pagamento:</strong> Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | P.IVA <code>IT04226190041</code> (<em>Regime Forfettario</em> — operazione senza applicazione dell'IVA ai sensi dell'Art. 1, c. 54-89 L. 190/2014) | Garessio (CN), Italia | <strong>Bonifico Bancario SEPA (0% commissioni, Fattura Elettronica SDI / B2B diretta)</strong> e <strong>PayPal Business</strong> · Consegna digitale immediata &amp; rimborso 14 giorni | <a href=\"mailto:info@vasiledev.com\" style=\"color:#38bdf8;text-decoration:none;\">info@vasiledev.com</a> | WhatsApp Business: <a href=\"https://wa.me/393209481876\" target=\"_blank\" rel=\"noopener\" style=\"color:#38bdf8;text-decoration:none;\">+39 320 948 1876</a>.",
         smp_tag: "Campioni Pubblici di Verifica (SAMPLE_25 · CC BY 4.0)",
         smp_title: "Verifica la Qualità Reale dei Dati Prima di Ordinare",
@@ -1073,7 +1363,23 @@
         tr_c4_d: "Ogni directory strutturata e dataset di B2B market intelligence è compilato esclusivamente da registri pubblici ufficiali (ADEME/RGE, WKO, informative Impressum aziendali) e contiene solo indirizzi aziendali funzionali (<code>info@</code>, <code>office@</code>, <code>commerciale@</code>, ecc.). Zero dati personali di consumatori (0% PII, 0% freemail, 0% PEC). L'informativa completa è disponibile nella pagina <a href=\"/privacy/\" style=\"color:#38bdf8;text-decoration:none;\">Privacy Policy</a>.",
         footer_terms: "Termini di Servizio",
         footer_refund: "Politica di Rimborso",
-        footer_privacy: "Privacy Policy"
+        footer_privacy: "Privacy Policy",
+        m_opt_a_t: "Opzione A — Fattura B2B Diretta & Bonifico SEPA (0% commissioni · Fattura SDI / Reverse Charge UE)",
+        m_opt_a_d: "Compila i dati fiscali della tua azienda per generare il testo completo dell'ordine. Copialo per Gmail/Zoho/Outlook webmail oppure aprilo nella tua app email (mai vuoto).",
+        m_lbl_company: "Ragione Sociale",
+        m_lbl_vat: "Partita IVA / VAT",
+        m_lbl_sdi: "Codice SDI / PEC (solo Italia)",
+        m_lbl_email: "Email di Consegna",
+        m_lbl_address: "Indirizzo di Fatturazione & Paese",
+        m_btn_copy: "Copia Testo Ordine + info@vasiledev.com",
+        m_btn_copied: "Copiato! ✓",
+        m_btn_mailto: "Apri nell'App Email",
+        m_opt_b_t: "Opzione B — Pagamento Immediato via PayPal Business (Carta / PayPal)",
+        m_opt_b_d: "Preferisci pagare subito con carta o PayPal? Paga direttamente con PayPal Business oppure richiedi fattura PayPal Business con consegna digitale immediata e rimborso 14 giorni.",
+        m_btn_pp_now: "Paga Ora via PayPal Business",
+        m_btn_pp_req: "Richiedi Fattura PayPal Business",
+        m_pill_sepa: "Metodo selezionato: Bonifico Bancario SEPA (0% commissioni · Fattura B2B)",
+        m_pill_pp: "Metodo selezionato: Fattura PayPal Business (Carta / PayPal)"
       },
       de: {
         nav_back: "← Hauptportfolio",
@@ -1082,7 +1388,7 @@
         hero_title: "Europäische <span>Solar-PV- &amp; BESS-Installateure</span> Datenbank 2026",
         hero_sub: "Geprüfter B2B-Katalog mit 3.400 eindeutigen Photovoltaik- und Batteriespeicher-Installateuren (BESS) in 5 europäischen Kernmärkten: DACH (Österreich, Schweiz, Deutschland — 1.468), Frankreich Strict QualiPV/RGE (846) und Italien (1.086). OVERLAP=0, 100% live DNS-MX-geprüfte Funktions-E-Mails, 0% Freemail, 0% PEC und 0% persönliche Adressen.",
         cta_catalog: "4 Europäische Pakete ansehen (199 € – 499 €) →",
-        cta_req_sample: "Kostenloses SAMPLE_25 anfordern (E-Mail)",
+        cta_req_sample: "Kostenloses SAMPLE_25 herunterladen ↓",
         cta_hf: "Öffentliches Muster auf Hugging Face ansehen ↗",
         kpi_1: "Geprüfte Unternehmen (OVERLAP=0)",
         kpi_2: "AT · CH · DE · FR · IT Vollabdeckung",
@@ -1112,8 +1418,8 @@
         p_dach_l3: "• Schweiz (CH): 238 Betriebe aus 19 Kantonen",
         p_dach_l4: "• 100% Live DNS MX · 0% Freemail · 0% persönliche E-Mails",
         p_dach_l5: "• UTF-8 BOM .csv + Multi-Tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_dach: "DACH bestellen (299 € · SDI / SEPA)",
-        cta_sample_dach: "Kostenloses SAMPLE_25 (DACH)",
+        cta_order_dach: "DACH bestellen (299 € · SEPA / PayPal)",
+        cta_sample_dach: "Kostenloses SAMPLE_25 herunterladen (DACH .XLSX)",
         p_fr_name: "Frankreich (Strict QualiPV / RGE)",
         p_fr_scope: "846 Zertifizierte ADEME / France Rénov' Betriebe",
         p_fr_l1: "• 846 zertifizierte Betriebe aus 13/13 Regionen",
@@ -1121,17 +1427,17 @@
         p_fr_l3: "• 100% SIREN + 100% öffentliche Geschäftstelefonnummer",
         p_fr_l4: "• 100% Live DNS MX · 0% Freemail · 0% persönliche E-Mails",
         p_fr_l5: "• UTF-8 BOM .csv + Multi-Tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_fr: "Frankreich RGE bestellen (199 € · SDI / SEPA)",
-        cta_sample_fr: "Kostenloses SAMPLE_25 (FR)",
+        cta_order_fr: "Frankreich RGE bestellen (199 € · SEPA / PayPal)",
+        cta_sample_fr: "Kostenloses SAMPLE_25 herunterladen (FR .XLSX)",
         p_it_name: "Italien (IT)",
         p_it_scope: "1.086 Geprüfte Solar-PV- & BESS-Installateure",
         p_it_l1: "• 1.086 eindeutige Firmen aus allen 20/20 Regionen Italiens",
         p_it_l2: "• 0% PEC-Postfächer · 0% Freemail · 0% persönliche E-Mails",
         p_it_l3: "• 100% Live DNS MX geprüfte Funktions-E-Mails",
-        p_it_l4: "• Öffentliches SAMPLE_25 direkt & auf Hugging Face verfügbar",
+        p_sample_bullet: "• Öffentliches SAMPLE_25: Direktdownload + Hugging Face, Kaggle & GitHub (CC BY 4.0)",
         p_it_l5: "• UTF-8 BOM .csv + Multi-Tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_it: "Italien bestellen (199 € · SDI / SEPA)",
-        cta_sample_it: "Kostenloses SAMPLE_25 (IT)",
+        cta_order_it: "Italien bestellen (199 € · SEPA / PayPal)",
+        cta_sample_it: "Kostenloses SAMPLE_25 herunterladen (IT .XLSX)",
         p_best_value: "Europa Komplett · 198 € sparen",
         p_eu_name: "Europa Komplettpaket",
         p_eu_scope: "3.400 Eindeutige Geprüfte Betriebe (Alle 5 Märkte)",
@@ -1141,8 +1447,8 @@
         p_eu_l3: "• 0% Freemail, 0% PEC, 0% persönliche E-Mails (DSGVO-konform B2B)",
         p_eu_l4: "• UTF-8 BOM .csv + Multi-Tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
         p_eu_l5: "• Offizielle B2B-Rechnung (SDI / SEPA) inklusive",
-        cta_order_eu: "Europa Komplettpaket bestellen (499 € · SDI / SEPA)",
-        cta_sample_eu: "Kostenloses SAMPLE_25 (Alle 5 Märkte)",
+        cta_order_eu: "Europa Komplettpaket bestellen (499 € · SEPA / PayPal)",
+        cta_sample_eu: "Kostenloses SAMPLE_25 herunterladen (Alle 5 Märkte) ↓",
         fiscal_note: "<strong>B2B-Rechnungsstellung &amp; Zahlungsmethoden:</strong> Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | USt-IdNr. / P.IVA <code>IT04226190041</code> (Italienisches <em>Regime Forfettario</em> — 0% MwSt. gem. Art. 1, Abs. 54-89 Ges. 190/2014) | Garessio (CN), Italia | <strong>SEPA-Überweisung (0% Gebühr, direkte B2B-Rechnung / SDI)</strong> &amp; <strong>PayPal Business</strong> · Sofortige digitale Lieferung &amp; 14-Tage-Rückerstattung | <a href=\"mailto:info@vasiledev.com\" style=\"color:#38bdf8;text-decoration:none;\">info@vasiledev.com</a> | WhatsApp Business: <a href=\"https://wa.me/393209481876\" target=\"_blank\" rel=\"noopener\" style=\"color:#38bdf8;text-decoration:none;\">+39 320 948 1876</a>.",
         smp_tag: "Öffentliche Prüfmuster (SAMPLE_25 · CC BY 4.0)",
         smp_title: "Datenqualität vor der Bestellung prüfen",
@@ -1175,7 +1481,23 @@
         tr_c4_d: "Jedes strukturierte öffentliche Registerverzeichnis und jeder geprüfte B2B-Market-Intelligence-Datensatz wird ausschließlich aus offiziellen öffentlichen Registern (ADEME/RGE, WKO, geschäftliche Impressumsangaben) erstellt und enthält nur funktionale Firmenadressen (<code>info@</code>, <code>office@</code>, <code>commerciale@</code> usw.). Null personenbezogene Verbraucherdaten (0 % PII, 0 % Freemail, 0 % PEC). Weitere Informationen finden Sie in unserer <a href=\"/privacy/\" style=\"color:#38bdf8;text-decoration:none;\">Datenschutzerklärung</a>.",
         footer_terms: "Nutzungsbedingungen",
         footer_refund: "Rückerstattungsrichtlinie",
-        footer_privacy: "Datenschutz"
+        footer_privacy: "Datenschutz",
+        m_opt_a_t: "Option A — Direkte B2B-Rechnung & SEPA-Überweisung (0% Gebühr · SDI / EU Reverse Charge)",
+        m_opt_a_d: "Geben Sie Ihre Rechnungsdaten ein, um den vollständigen Bestelltext zu erzeugen. Für Gmail/Zoho/Outlook kopieren oder direkt in Ihrer E-Mail-App öffnen (nie leer).",
+        m_lbl_company: "Firmenname",
+        m_lbl_vat: "USt-IdNr. / P.IVA",
+        m_lbl_sdi: "Codice SDI / PEC (nur Italien)",
+        m_lbl_email: "Liefer-E-Mail",
+        m_lbl_address: "Rechnungsadresse & Land",
+        m_btn_copy: "Bestelltext + info@vasiledev.com kopieren",
+        m_btn_copied: "Kopiert! ✓",
+        m_btn_mailto: "In E-Mail-App öffnen",
+        m_opt_b_t: "Option B — Sofortzahlung via PayPal Business (Karte / PayPal)",
+        m_opt_b_d: "Direkte Kartenzahlung oder PayPal gewünscht? Bezahlen Sie direkt über PayPal Business oder fordern Sie eine PayPal-Business-Rechnung mit sofortiger Lieferung und 14-Tage-Rückerstattung an.",
+        m_btn_pp_now: "Jetzt via PayPal Business zahlen",
+        m_btn_pp_req: "PayPal-Business-Rechnung anfordern",
+        m_pill_sepa: "Ausgewählte Methode: SEPA-Überweisung (0% Gebühr · Direkte B2B-Rechnung)",
+        m_pill_pp: "Ausgewählte Methode: PayPal-Business-Rechnung (Karte / PayPal)"
       },
       fr: {
         nav_back: "← Portfolio Principal",
@@ -1184,7 +1506,7 @@
         hero_title: "Base Européenne <span>Installateurs Photovoltaïques &amp; BESS</span> 2026",
         hero_sub: "Catalogue B2B audité de 3 400 installateurs uniques photovoltaïques et stockage batterie (BESS) sur 5 marchés européens clés : DACH (Autriche, Suisse, Allemagne — 1 468), France Strict QualiPV/RGE (846) et Italie (1 086). Zéro doublon transfrontalier (OVERLAP=0), 100 % emails professionnels génériques validés DNS MX en direct, 0 % freemail, 0 % PEC et 0 % emails nominatifs.",
         cta_catalog: "Découvrir les 4 Packs Européens (199 € – 499 €) →",
-        cta_req_sample: "Demander un SAMPLE_25 Gratuit (Email)",
+        cta_req_sample: "Télécharger SAMPLE_25 Gratuit ↓",
         cta_hf: "Consulter l'échantillon public sur Hugging Face ↗",
         kpi_1: "Sociétés Uniques Auditées (OVERLAP=0)",
         kpi_2: "Couverture Complète AT · CH · DE · FR · IT",
@@ -1214,8 +1536,8 @@
         p_dach_l3: "• Suisse (CH) : 238 sociétés sur 19 cantons",
         p_dach_l4: "• 100 % DNS MX live · 0 % freemail · 0 % emails nominatifs",
         p_dach_l5: "• .csv UTF-8 BOM + .xlsx multi-onglets + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_dach: "Commander DACH (299 € · SDI / SEPA)",
-        cta_sample_dach: "Demander SAMPLE_25 Gratuit (DACH)",
+        cta_order_dach: "Commander DACH (299 € · SEPA / PayPal)",
+        cta_sample_dach: "Télécharger SAMPLE_25 Gratuit (DACH .XLSX)",
         p_fr_name: "France (Strict QualiPV / RGE)",
         p_fr_scope: "846 Installateurs Certifiés ADEME / France Rénov'",
         p_fr_l1: "• 846 sociétés certifiées sur 13/13 régions métropolitaines",
@@ -1223,17 +1545,17 @@
         p_fr_l3: "• 100 % SIREN vérifié + 100 % téléphone professionnel public",
         p_fr_l4: "• 100 % DNS MX live · 0 % freemail · 0 % emails nominatifs",
         p_fr_l5: "• .csv UTF-8 BOM + .xlsx multi-onglets + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_fr: "Commander France RGE (199 € · SDI / SEPA)",
-        cta_sample_fr: "Demander SAMPLE_25 Gratuit (FR)",
+        cta_order_fr: "Commander France RGE (199 € · SEPA / PayPal)",
+        cta_sample_fr: "Télécharger SAMPLE_25 Gratuit (FR .XLSX)",
         p_it_name: "Italie (IT)",
         p_it_scope: "1 086 Installateurs Photovoltaïques & BESS Audités",
         p_it_l1: "• 1 086 sociétés uniques sur les 20/20 régions italiennes",
         p_it_l2: "• 0 % boîtes PEC · 0 % freemail · 0 % emails nominatifs",
         p_it_l3: "• 100 % emails génériques validés DNS MX en direct",
-        p_it_l4: "• SAMPLE_25 public disponible en direct & sur Hugging Face",
+        p_sample_bullet: "• SAMPLE_25 public : Téléchargement direct + Hugging Face, Kaggle & GitHub (CC BY 4.0)",
         p_it_l5: "• .csv UTF-8 BOM + .xlsx multi-onglets + DATA_DICTIONARY_AND_AUDIT.md",
-        cta_order_it: "Commander Italie (199 € · SDI / SEPA)",
-        cta_sample_it: "Demander SAMPLE_25 Gratuit (IT)",
+        cta_order_it: "Commander Italie (199 € · SEPA / PayPal)",
+        cta_sample_it: "Télécharger SAMPLE_25 Gratuit (IT .XLSX)",
         p_best_value: "Europe Complète · Économisez 198 €",
         p_eu_name: "Bundle Europe Complet",
         p_eu_scope: "3 400 Sociétés Uniques Auditées (Les 5 Marchés)",
@@ -1243,8 +1565,8 @@
         p_eu_l3: "• 0 % freemail, 0 % PEC, 0 % nominatifs (conformité RGPD B2B)",
         p_eu_l4: "• .csv UTF-8 BOM + .xlsx multi-onglets + DATA_DICTIONARY_AND_AUDIT.md",
         p_eu_l5: "• Facture B2B officielle (SDI / virement SEPA) incluse",
-        cta_order_eu: "Commander Bundle Europe Complet (499 € · SDI / SEPA)",
-        cta_sample_eu: "Demander SAMPLE_25 Gratuit (Les 5 Marchés)",
+        cta_order_eu: "Commander Bundle Europe Complet (499 € · SEPA / PayPal)",
+        cta_sample_eu: "Télécharger SAMPLE_25 Gratuit (Les 5 Marchés) ↓",
         fiscal_note: "<strong>Facturation B2B &amp; Moyens de Paiement :</strong> Vasile Bratu — Data Engineer &amp; Founder, VasileDev Group | TVA intracommunautaire <code>IT04226190041</code> (<em>Regime Forfettario</em> italien — 0 % TVA selon Art. 1, al. 54-89 L. 190/2014) | Garessio (CN), Italia | <strong>Virement Bancaire SEPA (0 % frais, facture B2B directe / SDI)</strong> et <strong>PayPal Business</strong> · Livraison numérique immédiate &amp; remboursement 14 jours | <a href=\"mailto:info@vasiledev.com\" style=\"color:#38bdf8;text-decoration:none;\">info@vasiledev.com</a> | WhatsApp Business : <a href=\"https://wa.me/393209481876\" target=\"_blank\" rel=\"noopener\" style=\"color:#38bdf8;text-decoration:none;\">+39 320 948 1876</a>.",
         smp_tag: "Échantillons Publics de Vérification (SAMPLE_25 · CC BY 4.0)",
         smp_title: "Vérifiez la Qualité Réelle des Données Avant Commande",
@@ -1277,12 +1599,29 @@
         tr_c4_d: "Chaque répertoire structuré et jeu de données B2B market intelligence est compilé exclusivement à partir de registres publics officiels (ADEME/RGE, WKO, mentions légales / Impressum d'entreprises) et ne contient que des adresses fonctionnelles d'entreprise (<code>info@</code>, <code>office@</code>, <code>commercial@</code>, etc.). Zéro donnée personnelle de consommateur (0 % PII, 0 % freemail, 0 % PEC). Consultez également notre <a href=\"/privacy/\" style=\"color:#38bdf8;text-decoration:none;\">Politique de confidentialité</a>.",
         footer_terms: "Conditions d'Utilisation",
         footer_refund: "Politique de Remboursement",
-        footer_privacy: "Confidentialité"
+        footer_privacy: "Confidentialité",
+        m_opt_a_t: "Option A — Facture B2B Directe & Virement SEPA (0 % frais · SDI / Autoliquidation UE)",
+        m_opt_a_d: "Renseignez vos coordonnées de facturation ci-dessous pour générer le texte complet de commande. Copiez-le pour Gmail/Zoho/Outlook ou ouvrez votre messagerie (jamais vide).",
+        m_lbl_company: "Raison Sociale",
+        m_lbl_vat: "TVA / P.IVA",
+        m_lbl_sdi: "Codice SDI / PEC (Italie uniquement)",
+        m_lbl_email: "Email de Livraison",
+        m_lbl_address: "Adresse de Facturation & Pays",
+        m_btn_copy: "Copier la Commande + info@vasiledev.com",
+        m_btn_copied: "Copié ! ✓",
+        m_btn_mailto: "Ouvrir dans l'App Email",
+        m_opt_b_t: "Option B — Paiement Immédiat via PayPal Business (Carte / PayPal)",
+        m_opt_b_d: "Vous préférez un règlement immédiat par carte ou PayPal ? Payez via PayPal Business ou demandez une facture PayPal Business avec livraison immédiate et remboursement 14 jours.",
+        m_btn_pp_now: "Payer via PayPal Business",
+        m_btn_pp_req: "Demander Facture PayPal Business",
+        m_pill_sepa: "Méthode sélectionnée : Virement Bancaire SEPA (0 % frais · Facture B2B)",
+        m_pill_pp: "Méthode sélectionnée : Facture PayPal Business (Carte / PayPal)"
       }
     };
 
     function setLang(lang) {
       const safeLang = I18N[lang] ? lang : 'en';
+      currentLang = safeLang;
       const dict = I18N[safeLang];
       document.documentElement.lang = safeLang;
       ['en', 'it', 'de', 'fr'].forEach((code) => {
@@ -1306,6 +1645,8 @@
         const k = el.getAttribute('data-i18n-html');
         if (dict[k]) el.innerHTML = dict[k];
       });
+      renderPayPalOption();
+      updateOrderPreview();
     }
 
     (function initLangFromQuery() {
