@@ -965,12 +965,12 @@
   </div>
 
   <script>
-    // Direct PayPal Business checkout links (populate when live; leave "" to pre-select PayPal Business Invoice in modal).
+    // Direct PayPal Business checkout links (live NCP payment pages).
     const PAYPAL_CHECKOUT_URLS = {
-      italy: "",
-      france: "",
-      dach: "",
-      eu_bundle: ""
+      dach: "https://www.paypal.com/ncp/payment/GUSN6WKMF57Z4",
+      eu_bundle: "https://www.paypal.com/ncp/payment/6MG78V3EJUVNQ",
+      france: "https://www.paypal.com/ncp/payment/E24KEAUXQTY3A",
+      italy: "https://www.paypal.com/ncp/payment/J4LFWGW4VMWCJ"
     };
 
     const ORDER_PACKAGES = {
@@ -1049,7 +1049,7 @@
         a.className = "btn btn-primary btn-sm";
         a.href = url;
         a.target = "_blank";
-        a.rel = "noopener";
+        a.rel = "noopener noreferrer";
         a.textContent = (dict.m_btn_pp_now || "Pay Now via PayPal Business") + " (" + pkg.price + ") ↗";
         container.appendChild(a);
       } else {
