@@ -64,7 +64,11 @@
         "name": "European Solar PV & BESS Installers Database 2026 (AT, CH, DE, FR, IT)",
         "description": "Verified B2B catalog of 3,400 unique Solar PV and Battery Energy Storage Systems (BESS) installers across 5 European countries: DACH (1,468: 1,056 Germany 16/16 Bundeslaender, 174 Austria 9/9 states, 238 Switzerland 19 cantons), France Strict QualiPV/RGE (846 across 13/13 metropolitan regions, 100% SIREN + RGE), and Italy (1,086 across 20/20 regions, 0% PEC). OVERLAP=0, 100% live DNS MX valid corporate role emails, 0% freemail, 0% personal emails. Delivered in UTF-8 BOM CSV, multi-tab Excel (.xlsx), and DATA_DICTIONARY_AND_AUDIT.md.",
         "url": "https://vasiledev.com/b2b-datasets/",
-        "sameAs": "https://huggingface.co/datasets/vasiledev/italy-solar-bess-installers-2026-sample",
+        "sameAs": [
+          "https://huggingface.co/datasets/vasiledev/italy-solar-bess-installers-2026-sample",
+          "https://huggingface.co/datasets/vasiledev/dach-solar-bess-installers-2026-sample",
+          "https://huggingface.co/datasets/vasiledev/france-solar-bess-installers-2026-sample"
+        ],
         "version": "2026.12",
         "datePublished": "2026-12-01",
         "dateModified": "2026-12-02",
@@ -100,6 +104,42 @@
             "name": "Hugging Face Public Sample — Italy Solar & BESS 2026",
             "encodingFormat": "text/csv",
             "contentUrl": "https://huggingface.co/datasets/vasiledev/italy-solar-bess-installers-2026-sample"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "DACH Free SAMPLE_25 (Excel .xlsx)",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "contentUrl": "https://vasiledev.com/b2b-datasets/samples/DACH_Solar_BESS_SAMPLE_25.xlsx"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "DACH Free SAMPLE_25 (CSV)",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://vasiledev.com/b2b-datasets/samples/DACH_Solar_BESS_SAMPLE_25.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Hugging Face Public Sample — DACH Solar & BESS 2026",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://huggingface.co/datasets/vasiledev/dach-solar-bess-installers-2026-sample"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "France Free SAMPLE_25 (Excel .xlsx)",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "contentUrl": "https://vasiledev.com/b2b-datasets/samples/france_solar_bess_SAMPLE_25.xlsx"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "France Free SAMPLE_25 (CSV)",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://vasiledev.com/b2b-datasets/samples/france_solar_bess_SAMPLE_25.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Hugging Face Public Sample — France Solar & BESS 2026 (RGE/QualiPV)",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://huggingface.co/datasets/vasiledev/france-solar-bess-installers-2026-sample"
           }
         ]
       },
@@ -358,7 +398,6 @@
       margin-bottom: 10px;
     }
     .status-live { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
-    .status-soon { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
     .sample-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
     .sample-card p { font-size: 0.88rem; color: var(--muted); }
     .schema-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
@@ -681,12 +720,12 @@
           </div>
         </div>
 
-        <!-- DACH Sample (Email Instant + HF Mirror Slot) -->
-        <div class="sample-card">
+        <!-- DACH Sample (LIVE on HF + Local Download) -->
+        <div class="sample-card live-hf">
           <div>
-            <span class="sample-status status-soon" data-i18n="hf_soon">◐ HF Public Mirror: Preparing</span>
+            <span class="sample-status status-live" data-i18n="hf_live">● Live on Hugging Face</span>
             <h3 data-i18n="smp_dach_t">DACH SAMPLE_25 (AT + CH + DE)</h3>
-            <p data-i18n="smp_dach_d">25 audited installers spanning Germany, Austria, and Switzerland (Excel + CSV + Audit Dictionary). Sent directly via email on request.</p>
+            <p data-i18n="smp_dach_d">25 audited installers spanning Germany, Austria, and Switzerland published openly on Hugging Face and available for direct local download.</p>
             <div class="schema-tags">
               <span class="schema-tag">country</span>
               <span class="schema-tag">bundesland_canton</span>
@@ -695,16 +734,18 @@
             </div>
           </div>
           <div class="btn-stack">
-            <a class="btn btn-secondary btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20DACH%20Solar%20%26%20BESS%202026" data-i18n="cta_sample_dach">Request Free SAMPLE_25 (DACH)</a>
+            <a class="btn btn-primary btn-sm" href="https://huggingface.co/datasets/vasiledev/dach-solar-bess-installers-2026-sample" target="_blank" rel="noopener">Hugging Face ↗</a>
+            <a class="btn btn-outline btn-sm" href="./samples/DACH_Solar_BESS_SAMPLE_25.xlsx" download>.XLSX</a>
+            <a class="btn btn-outline btn-sm" href="./samples/DACH_Solar_BESS_SAMPLE_25.csv" download>.CSV</a>
           </div>
         </div>
 
-        <!-- France Sample (Email Instant + HF Mirror Slot) -->
-        <div class="sample-card">
+        <!-- France Sample (LIVE on HF + Local Download) -->
+        <div class="sample-card live-hf">
           <div>
-            <span class="sample-status status-soon" data-i18n="hf_soon">◐ HF Public Mirror: Preparing</span>
+            <span class="sample-status status-live" data-i18n="hf_live">● Live on Hugging Face</span>
             <h3 data-i18n="smp_fr_t">France SAMPLE_25 (13/13 Regions · RGE)</h3>
-            <p data-i18n="smp_fr_d">25 ADEME / France Rénov' QualiPV &amp; RGE certified installers with SIREN and verified business phones. Sent directly via email on request.</p>
+            <p data-i18n="smp_fr_d">25 ADEME / France Rénov' QualiPV &amp; RGE certified installers with SIREN published openly on Hugging Face and available for direct local download.</p>
             <div class="schema-tags">
               <span class="schema-tag">siren</span>
               <span class="schema-tag">rge_qualipv</span>
@@ -713,7 +754,9 @@
             </div>
           </div>
           <div class="btn-stack">
-            <a class="btn btn-secondary btn-sm" href="mailto:info@vasiledev.com?subject=Request%20Free%20SAMPLE_25%20-%20France%20QualiPV%20RGE%202026" data-i18n="cta_sample_fr">Request Free SAMPLE_25 (FR)</a>
+            <a class="btn btn-primary btn-sm" href="https://huggingface.co/datasets/vasiledev/france-solar-bess-installers-2026-sample" target="_blank" rel="noopener">Hugging Face ↗</a>
+            <a class="btn btn-outline btn-sm" href="./samples/france_solar_bess_SAMPLE_25.xlsx" download>.XLSX</a>
+            <a class="btn btn-outline btn-sm" href="./samples/france_solar_bess_SAMPLE_25.csv" download>.CSV</a>
           </div>
         </div>
       </div>
@@ -852,13 +895,12 @@
         smp_title: "Verify Real Data Hygiene Before Ordering",
         smp_desc: "Inspect column schemas, live DNS MX hygiene, and regional distribution directly on Hugging Face or request any market's free 25-row Excel + CSV sample via email.",
         hf_live: "● Live on Hugging Face",
-        hf_soon: "◐ HF Public Mirror: Preparing",
         smp_it_t: "Italy SAMPLE_25 (20/20 Regions)",
         smp_it_d: "25 verified Italian Solar PV & BESS installers published openly on Hugging Face and available for direct local download.",
         smp_dach_t: "DACH SAMPLE_25 (AT + CH + DE)",
-        smp_dach_d: "25 audited installers spanning Germany, Austria, and Switzerland (Excel + CSV + Audit Dictionary). Sent directly via email on request.",
+        smp_dach_d: "25 audited installers spanning Germany, Austria, and Switzerland published openly on Hugging Face and available for direct local download.",
         smp_fr_t: "France SAMPLE_25 (13/13 Regions · RGE)",
-        smp_fr_d: "25 ADEME / France Rénov' QualiPV & RGE certified installers with SIREN and verified business phones. Sent directly via email on request.",
+        smp_fr_d: "25 ADEME / France Rénov' QualiPV & RGE certified installers with SIREN published openly on Hugging Face and available for direct local download.",
         c1_tag: "Direct B2B Data Desk",
         c1_t: "Request a Free SAMPLE_25 or B2B Invoice (SDI / SEPA)",
         c1_d: "Send your company VAT/P.IVA details and desired package (DACH, France, Italy, or Complete Europe Bundle) via email or WhatsApp Business. Same-day delivery with zero marketplace fees.",
@@ -940,13 +982,12 @@
         smp_title: "Verifica la Qualità Reale dei Dati Prima di Ordinare",
         smp_desc: "Ispeziona lo schema colonne, l'igiene DNS MX e la distribuzione regionale direttamente su Hugging Face oppure richiedi via email il campione gratuito da 25 righe in Excel + CSV.",
         hf_live: "● Live su Hugging Face",
-        hf_soon: "◐ Mirror Pubblico HF: In pubblicazione",
         smp_it_t: "Italia SAMPLE_25 (20/20 Regioni)",
         smp_it_d: "25 installatori italiani verificati pubblicati apertamente su Hugging Face e disponibili per il download diretto.",
         smp_dach_t: "DACH SAMPLE_25 (AT + CH + DE)",
-        smp_dach_d: "25 installatori auditati tra Germania, Austria e Svizzera (Excel + CSV + Audit Dictionary). Invio diretto via email su richiesta.",
+        smp_dach_d: "25 installatori auditati tra Germania, Austria e Svizzera pubblicati apertamente su Hugging Face e disponibili per il download diretto.",
         smp_fr_t: "Francia SAMPLE_25 (13/13 Regioni · RGE)",
-        smp_fr_d: "25 installatori certificati ADEME / France Rénov' QualiPV & RGE con SIREN e telefoni aziendali. Invio diretto via email su richiesta.",
+        smp_fr_d: "25 installatori certificati ADEME / France Rénov' QualiPV & RGE con SIREN pubblicati apertamente su Hugging Face e scaricabili direttamente.",
         c1_tag: "Desk Diretto Dati B2B",
         c1_t: "Richiedi SAMPLE_25 Gratuito o Fattura B2B (SDI / SEPA)",
         c1_d: "Invia i dati fiscali (P.IVA / VAT) e il pacchetto scelto (DACH, Francia, Italia o Bundle Europa Completo) via email o WhatsApp Business. Consegna in giornata senza commissioni.",
@@ -1028,13 +1069,12 @@
         smp_title: "Datenqualität vor der Bestellung prüfen",
         smp_desc: "Prüfen Sie Spaltenstruktur, DNS-MX-Hygiene und regionale Verteilung direkt auf Hugging Face oder fordern Sie das kostenlose 25-Zeilen-Muster (Excel + CSV) per E-Mail an.",
         hf_live: "● Live auf Hugging Face",
-        hf_soon: "◐ HF Public Mirror: In Vorbereitung",
         smp_it_t: "Italien SAMPLE_25 (20/20 Regionen)",
         smp_it_d: "25 geprüfte italienische Solar-PV- & BESS-Installateure öffentlich auf Hugging Face und als Direktdownload.",
         smp_dach_t: "DACH SAMPLE_25 (AT + CH + DE)",
-        smp_dach_d: "25 geprüfte Betriebe aus Deutschland, Österreich und der Schweiz (Excel + CSV + Audit Dictionary) auf Anfrage per E-Mail.",
+        smp_dach_d: "25 geprüfte Betriebe aus Deutschland, Österreich und der Schweiz öffentlich auf Hugging Face und als Direktdownload verfügbar.",
         smp_fr_t: "Frankreich SAMPLE_25 (13/13 Regionen · RGE)",
-        smp_fr_d: "25 ADEME / France Rénov' QualiPV & RGE zertifizierte Betriebe mit SIREN und Telefonnummer auf Anfrage per E-Mail.",
+        smp_fr_d: "25 ADEME / France Rénov' QualiPV & RGE zertifizierte Betriebe mit SIREN öffentlich auf Hugging Face und als Direktdownload verfügbar.",
         c1_tag: "Direkter B2B-Datendesk",
         c1_t: "Kostenloses SAMPLE_25 oder B2B-Rechnung (SDI / SEPA) anfordern",
         c1_d: "Senden Sie Ihre USt-IdNr. und das gewünschte Paket (DACH, Frankreich, Italien oder Europa Komplett) per E-Mail oder WhatsApp Business. Lieferung am selben Tag ohne Marktplatzgebühren.",
@@ -1116,13 +1156,12 @@
         smp_title: "Vérifiez la Qualité Réelle des Données Avant Commande",
         smp_desc: "Inspectez le schéma de colonnes, l'hygiène DNS MX et la répartition régionale directement sur Hugging Face ou demandez gratuitement par email l'échantillon 25 lignes (Excel + CSV) de chaque marché.",
         hf_live: "● En ligne sur Hugging Face",
-        hf_soon: "◐ Miroir Public HF : En préparation",
         smp_it_t: "Italie SAMPLE_25 (20/20 Régions)",
         smp_it_d: "25 installateurs italiens vérifiés publiés ouvertement sur Hugging Face et téléchargeables directement.",
         smp_dach_t: "DACH SAMPLE_25 (AT + CH + DE)",
-        smp_dach_d: "25 installateurs audités en Allemagne, Autriche et Suisse (Excel + CSV + Audit Dictionary). Envoi direct par email sur demande.",
+        smp_dach_d: "25 installateurs audités en Allemagne, Autriche et Suisse publiés ouvertement sur Hugging Face et téléchargeables directement.",
         smp_fr_t: "France SAMPLE_25 (13/13 Régions · RGE)",
-        smp_fr_d: "25 installateurs certifiés ADEME / France Rénov' QualiPV & RGE avec SIREN et téléphones vérifiés. Envoi direct par email sur demande.",
+        smp_fr_d: "25 installateurs certifiés ADEME / France Rénov' QualiPV & RGE avec SIREN publiés ouvertement sur Hugging Face et téléchargeables directement.",
         c1_tag: "Bureau Direct Données B2B",
         c1_t: "Demander un SAMPLE_25 Gratuit ou une Facture B2B (SDI / SEPA)",
         c1_d: "Envoyez votre numéro de TVA intracommunautaire et le pack souhaité (DACH, France, Italie ou Bundle Europe Complet) par email ou WhatsApp Business. Livraison le jour même sans commission.",
