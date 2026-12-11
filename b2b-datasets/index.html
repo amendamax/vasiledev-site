@@ -830,7 +830,7 @@
             </ul>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" id="checkout-uk" onclick="openOrderModal('uk')" data-i18n="cta_order_uk">Order UK MCS (299 € · SEPA / B2B Invoice)</button>
+            <button type="button" class="btn btn-primary" id="checkout-uk" onclick="openOrderModal('uk')" data-i18n="cta_order_uk">Order UK MCS (299 € · SEPA / PayPal)</button>
             <a class="btn btn-outline btn-sm" href="./samples/uk_solar_bess_SAMPLE_25.xlsx" download data-i18n="cta_sample_uk">Download Free SAMPLE_25 (UK .XLSX)</a>
             <a class="btn btn-outline btn-sm" href="./samples/uk_solar_bess_SAMPLE_25.csv" download data-i18n="cta_sample_uk_csv">Download Free SAMPLE_25 (UK .CSV)</a>
           </div>
@@ -1095,13 +1095,13 @@
   </div>
 
   <script>
-    // Direct PayPal Business checkout links (live NCP payment pages — untouched 4 IDs; uk on request).
+    // Direct PayPal Business checkout links (live NCP payment pages — all 5 packages).
     const PAYPAL_CHECKOUT_URLS = {
       dach: "https://www.paypal.com/ncp/payment/GUSN6WKMF57Z4",
       eu_bundle: "https://www.paypal.com/ncp/payment/6MG78V3EJUVNQ",
       france: "https://www.paypal.com/ncp/payment/E24KEAUXQTY3A",
       italy: "https://www.paypal.com/ncp/payment/J4LFWGW4VMWCJ",
-      uk: ""
+      uk: "https://www.paypal.com/ncp/payment/G7MTRV9386AVL"
     };
 
     const ORDER_PACKAGES = {
@@ -1353,7 +1353,7 @@
         p_uk_l3: "• 100% live DNS MX · 0% freemail · 0% personal emails (UK GDPR / PECR)",
         p_uk_l4: "• UTF-8 BOM .csv + multi-tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
         p_uk_l5: "• Public SAMPLE_25: Direct .XLSX/.CSV download + GitHub mirror (CC BY 4.0)",
-        cta_order_uk: "Order UK MCS (299 € · SEPA / B2B Invoice)",
+        cta_order_uk: "Order UK MCS (299 € · SEPA / PayPal)",
         cta_sample_uk: "Download Free SAMPLE_25 (UK .XLSX)",
         cta_sample_uk_csv: "Download Free SAMPLE_25 (UK .CSV)",
         p_best_value: "Pan-European Bundle · Save 497 €",
@@ -1485,7 +1485,7 @@
         p_uk_l3: "• 100% DNS MX live · 0% freemail · 0% email personali (UK GDPR / PECR)",
         p_uk_l4: "• .csv UTF-8 BOM + .xlsx multi-foglio + DATA_DICTIONARY_AND_AUDIT.md",
         p_uk_l5: "• SAMPLE_25 pubblico: Download diretto .XLSX/.CSV + mirror GitHub (CC BY 4.0)",
-        cta_order_uk: "Ordina UK MCS (299 € · SEPA / Fattura B2B)",
+        cta_order_uk: "Ordina UK MCS (299 € · SEPA / PayPal)",
         cta_sample_uk: "Scarica SAMPLE_25 Gratuito (UK .XLSX)",
         cta_sample_uk_csv: "Scarica SAMPLE_25 Gratuito (UK .CSV)",
         p_best_value: "Bundle Paneuropeo · Risparmi 497 €",
@@ -1617,7 +1617,7 @@
         p_uk_l3: "• 100% Live DNS MX · 0% Freemail · 0% Privatadressen (UK GDPR / PECR)",
         p_uk_l4: "• UTF-8 BOM .csv + Multi-Tab .xlsx + DATA_DICTIONARY_AND_AUDIT.md",
         p_uk_l5: "• Öffentliches SAMPLE_25: Direktdownload .XLSX/.CSV + GitHub-Mirror (CC BY 4.0)",
-        cta_order_uk: "UK MCS bestellen (299 € · SEPA / B2B-Rechnung)",
+        cta_order_uk: "UK MCS bestellen (299 € · SEPA / PayPal)",
         cta_sample_uk: "Kostenloses SAMPLE_25 herunterladen (UK .XLSX)",
         cta_sample_uk_csv: "Kostenloses SAMPLE_25 herunterladen (UK .CSV)",
         p_best_value: "Paneuropäisches Paket · 497 € sparen",
@@ -1749,7 +1749,7 @@
         p_uk_l3: "• 100 % DNS MX live · 0 % freemail · 0 % emails nominatifs (UK GDPR / PECR)",
         p_uk_l4: "• .csv UTF-8 BOM + .xlsx multi-onglets + DATA_DICTIONARY_AND_AUDIT.md",
         p_uk_l5: "• SAMPLE_25 public : Téléchargement direct .XLSX/.CSV + miroir GitHub (CC BY 4.0)",
-        cta_order_uk: "Commander UK MCS (299 € · SEPA / Facture B2B)",
+        cta_order_uk: "Commander UK MCS (299 € · SEPA / PayPal)",
         cta_sample_uk: "Télécharger SAMPLE_25 Gratuit (UK .XLSX)",
         cta_sample_uk_csv: "Télécharger SAMPLE_25 Gratuit (UK .CSV)",
         p_best_value: "Bundle Paneuropéen · Économisez 497 €",
