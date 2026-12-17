@@ -1,0 +1,22 @@
+# VasileDev Group
+
+> Independent B2B Software Engineering, Curated European Solar & BESS Datasets, Offline GDPR PDF Extraction Systems, and Applied Quantitative Research.
+
+VasileDev Group designs and delivers structured B2B data products, privacy-first local document processing pipelines, and applied optimization research for European enterprise clients.
+
+## Core Pages & Products
+- [VasileDev Group — Homepage](https://vasiledev.com/): Corporate portfolio covering Python automation, B2B data engineering, local AI pipelines, and quantitative systems.
+- [European B2B Solar & BESS Installer Datasets](https://vasiledev.com/b2b-datasets/): Verified B2B directories and sample exports for European Solar PV and Battery Energy Storage (BESS) markets (Italy, DACH, France, UK).
+- [Offline GDPR-Compliant PDF & DDT/CMR Extraction](https://vasiledev.com/gdpr-pdf-extraction/): Local-first, zero-cloud document extraction architecture for invoices, logistics DDT/CMR forms, and regulated enterprise records.
+- [Applied Research: Quantum QAOA for Portfolio & VPP Optimization](https://vasiledev.com/research/quantum-qaoa-portfolio-vpp/): Technical benchmark comparing classical solvers and QAOA quantum simulation on combinatorial optimization and virtual power plant (VPP) scheduling.
+
+## Legal & Policies
+- [Terms of Service](https://vasiledev.com/terms/): Standard commercial terms for B2B software engineering and dataset deliveries.
+- [Privacy Policy](https://vasiledev.com/privacy/): GDPR data controller information and privacy practices.
+- [Refund Policy](https://vasiledev.com/refunds/): Clear refund and cancellation terms for B2B engagements and digital datasets.
+
+## Entity & Contact
+- Entity: VasileDev Group — Vasile Bratu (Ditta Individuale)
+- VAT / P.IVA: IT04226190041
+- Location: Garessio (CN), Italia
+- Contact: info@vasiledev.com
